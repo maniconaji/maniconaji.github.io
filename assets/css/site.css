@@ -1,0 +1,177 @@
+:root {
+    /* Official CV Brand Palette */
+    --brand-blue: #2471A3;
+    --brand-navy: #154360;
+    --brand-ice: #F4F9FA;
+    --brand-green: #008F4C;
+    --brand-forest: #006938;
+    --brand-mint: #F5FFFA;
+
+    /* Light Theme Tokens */
+    --bg-page: #FFFFFF;
+    --bg-subtle: #F4F9FA;
+    --bg-card: #FFFFFF;
+    --bg-nav: rgba(255, 255, 255, 0.92);
+    --text-main: #0F2537;
+    --text-muted: #4A6073;
+    --border-soft: #DCE8EE;
+    --tag-bg: #F4F9FA;
+    --tag-text: #154360;
+    --tag-border: #D2E4ED;
+}
+
+html.dark {
+    --bg-page: #0A1924;
+    --bg-subtle: #0E2231;
+    --bg-card: #112A3C;
+    --bg-nav: rgba(10, 25, 36, 0.92);
+    --text-main: #EFF6FA;
+    --text-muted: #A7C0D1;
+    --border-soft: #1E3D54;
+    --tag-bg: rgba(36, 113, 163, 0.22);
+    --tag-text: #9ED0EE;
+    --tag-border: rgba(36, 113, 163, 0.42);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.surface-page { background-color: var(--bg-page); }
+.surface-subtle { background-color: var(--bg-subtle); }
+.surface-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-soft);
+}
+.text-main { color: var(--text-main); }
+.text-muted { color: var(--text-muted); }
+.border-soft { border-color: var(--border-soft); }
+
+.hero-bg {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(36, 113, 163, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 90% 25%, rgba(0, 143, 76, 0.08) 0%, transparent 40%),
+        var(--bg-subtle);
+}
+
+html.dark .hero-bg {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(36, 113, 163, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 90% 25%, rgba(0, 143, 76, 0.16) 0%, transparent 42%),
+        var(--bg-subtle);
+}
+
+.project-card,
+.gallery-card,
+.hub-card {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-card:hover,
+    .hub-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 44px -14px rgba(21, 67, 96, 0.18);
+        border-color: var(--brand-blue);
+    }
+    .gallery-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px -12px rgba(21, 67, 96, 0.22);
+    }
+}
+
+.skill-pill {
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid var(--tag-border);
+}
+
+.pill-blue {
+    background-color: #F4F9FA;
+    color: #154360;
+    border: 1px solid #C8DFEC;
+}
+html.dark .pill-blue {
+    background-color: #0D293B;
+    color: #AED6F1;
+    border-color: rgba(36, 113, 163, 0.45);
+}
+
+.pill-green {
+    background-color: #F5FFFA;
+    color: #006938;
+    border: 1px solid #B7E4CC;
+}
+html.dark .pill-green {
+    background-color: #0D293B;
+    color: #A9DFBF;
+    border-color: rgba(0, 143, 76, 0.45);
+}
+
+.icon-blue {
+    background-color: rgba(36, 113, 163, 0.12);
+    color: #2471A3;
+}
+html.dark .icon-blue {
+    background-color: rgba(36, 113, 163, 0.25);
+    color: #85C1E9;
+}
+
+.icon-green {
+    background-color: rgba(0, 143, 76, 0.12);
+    color: #008F4C;
+}
+html.dark .icon-green {
+    background-color: rgba(0, 143, 76, 0.25);
+    color: #58D68D;
+}
+
+.filter-btn {
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border-soft);
+}
+.filter-btn:hover {
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
+}
+.filter-btn.active {
+    background-color: var(--brand-navy);
+    color: #FFFFFF;
+    border-color: var(--brand-navy);
+}
+html.dark .filter-btn.active {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.lang-btn.active {
+    background-color: var(--brand-navy);
+    color: #FFFFFF;
+}
+html.dark .lang-btn.active {
+    background-color: var(--brand-blue);
+    color: #FFFFFF;
+}
+
+.nav-link-active {
+    color: var(--brand-blue) !important;
+    font-weight: 700;
+}
+
+section {
+    scroll-margin-top: 5rem;
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Stack | Manuel Huerta — Environmental Data Scientist</title>
+    <meta name="description" content="Technical infrastructure of Manuel Huerta: Geospatial & Remote Sensing, Data Science, ML & Visualization, Environmental Modeling, and Software Workflows.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154360'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23008F4C' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Space Grotesk,Inter,Arial,sans-serif' font-weight='700' font-size='26'%3EMH%3C/text%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="stack" class="antialiased selection:bg-[#2471A3]/20 selection:text-[#154360]">
+
+    <div id="site-nav"></div>
+
+    <!-- Page Header -->
+    <header class="pt-28 pb-12 px-4 hero-bg border-b border-soft">
+        <div class="max-w-6xl mx-auto">
+            <a href="index.html" data-i18n="common.backHome" class="inline-block text-xs font-bold mono mb-5 hover:underline" style="color: var(--brand-blue);">← Back to Home</a>
+            <div class="max-w-3xl">
+                <span data-i18n="skills.eyebrow" class="block text-xs font-bold uppercase tracking-widest mono" style="color: var(--brand-green);">End-to-End Pipeline</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-main mt-2 mb-4">
+                    <span data-i18n="skills.title1">Technical</span> <span data-i18n="skills.title2" style="color: var(--brand-blue);">Infrastructure.</span>
+                </h1>
+                <p data-i18n="skills.subtitle" class="text-muted text-base md:text-lg leading-relaxed">
+                    From raw satellite and sensor ingestion to spatial databases, predictive models, and reproducible visual outputs.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4 Technical Domains (Light & Dark Theme Reactive) -->
+    <main class="py-16 px-4 surface-subtle">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Domain 1: Geospatial & Remote Sensing -->
+                <div class="surface-card p-8 rounded-3xl border border-soft hover:border-[#2471A3] transition-colors shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl icon-blue flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h2 data-i18n="skills.d1Title" class="text-lg font-bold text-main">Geospatial &amp; Remote Sensing</h2>
+                    </div>
+                    <p data-i18n="skills.d1Desc" class="text-xs text-muted mb-5 leading-relaxed">Raster/vector pipelines, satellite spectral indices, spatial SQL (PostGIS), viewshed analysis, and H3 aggregation.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full pill-blue">GeoPandas</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">Xarray / rioxarray</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">GDAL / Rasterio</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">PostGIS</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">QGIS / PyQGIS</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">Google Earth Engine</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">H3 / OSMnx</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">Zarr / netCDF4 / PyGRIB</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">Sentinel-2 / ERA5-Land</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">Cartopy</span>
+                    </div>
+                </div>
+
+                <!-- Domain 2: Data Science, ML & Visualization -->
+                <div class="surface-card p-8 rounded-3xl border border-soft hover:border-[#008F4C] transition-colors shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl icon-green flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <h2 data-i18n="skills.d2Title" class="text-lg font-bold text-main">Data Science, ML &amp; Visualization</h2>
+                    </div>
+                    <p data-i18n="skills.d2Desc" class="text-xs text-muted mb-5 leading-relaxed">Columnar analytics, regression &amp; time-series forecasting, clustering, and interactive BI dashboards.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full pill-green">Python</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Polars / Pandas</span>
+                        <span class="px-3 py-1 rounded-full pill-green">DuckDB</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Scikit-learn</span>
+                        <span class="px-3 py-1 rounded-full pill-green">XGBoost / LightGBM / CatBoost</span>
+                        <span class="px-3 py-1 rounded-full pill-green">TensorFlow / PyTorch</span>
+                        <span class="px-3 py-1 rounded-full pill-green">SQL / PostgreSQL</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Matplotlib / Plotly / Seaborn</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Power BI / Streamlit</span>
+                    </div>
+                </div>
+
+                <!-- Domain 3: Environmental & Physical Modeling -->
+                <div class="surface-card p-8 rounded-3xl border border-soft hover:border-[#2471A3] transition-colors shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl icon-blue flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+                        </div>
+                        <h2 data-i18n="skills.d3Title" class="text-lg font-bold text-main">Environmental &amp; Physical Modeling</h2>
+                    </div>
+                    <p data-i18n="skills.d3Desc" class="text-xs text-muted mb-5 leading-relaxed">Numerical simulation of coastal waves, fluid dynamics, atmospheric dispersion, and ESG/CSRD analytics.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full pill-blue">SWAN (Wave Modeling)</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">OpenFOAM (CFD)</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">ParaView</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">WRF / CALPUFF / AERMOD</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">R / MATLAB</span>
+                        <span class="px-3 py-1 rounded-full pill-blue">ESG / CSRD / ESRS</span>
+                    </div>
+                </div>
+
+                <!-- Domain 4: Software Workflows & Reproducibility -->
+                <div class="surface-card p-8 rounded-3xl border border-soft hover:border-[#008F4C] transition-colors shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl icon-green flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        </div>
+                        <h2 data-i18n="skills.d4Title" class="text-lg font-bold text-main">Software Workflows &amp; Reproducibility</h2>
+                    </div>
+                    <p data-i18n="skills.d4Desc" class="text-xs text-muted mb-5 leading-relaxed">Version control, reproducible environments, automated code quality, containerization, and ETL automation.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full pill-green">Git / GitHub CI/CD</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Conda / Mamba</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Docker</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Makefile / CCDS</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Ruff / pytest</span>
+                        <span class="px-3 py-1 rounded-full pill-green">Linux / Bash</span>
+                        <span class="px-3 py-1 rounded-full pill-green">FFmpeg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/js/site.js"></script>
+</body>
+</html>

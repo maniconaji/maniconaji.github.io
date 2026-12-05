@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map &amp; Data Viz Gallery | Manuel Huerta</title>
+    <meta name="description" content="Original cartography, climate reanalysis maps, and environmental visualizations produced with Python, QGIS, and Copernicus datasets.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154360'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23008F4C' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Space Grotesk,Inter,Arial,sans-serif' font-weight='700' font-size='26'%3EMH%3C/text%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="gallery" class="antialiased selection:bg-[#2471A3]/20 selection:text-[#154360]">
+
+    <div id="site-nav"></div>
+
+    <!-- Page Header -->
+    <header class="pt-28 pb-12 px-4 hero-bg border-b border-soft">
+        <div class="max-w-6xl mx-auto">
+            <a href="index.html" data-i18n="common.backHome" class="inline-block text-xs font-bold mono mb-5 hover:underline" style="color: var(--brand-blue);">← Back to Home</a>
+            <div class="max-w-3xl">
+                <span data-i18n="gallery.eyebrow" class="block text-xs font-bold uppercase tracking-widest mono" style="color: var(--brand-green);">Selected Visual Outputs</span>
+                <h1 data-i18n="gallery.title" class="text-4xl md:text-5xl font-bold text-main mt-2 mb-4">Map &amp; Data Viz Gallery</h1>
+                <p data-i18n="gallery.subtitle" class="text-muted text-base md:text-lg leading-relaxed">
+                    Original cartography, climate reanalysis maps, and environmental visualizations produced with Python, QGIS, and Copernicus datasets. Click any visual to inspect full details.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gallery Grid -->
+    <main class="py-16 px-4 surface-page">
+        <div class="max-w-6xl mx-auto">
+            <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="site-lightbox"></div>
+
+    <script src="assets/js/site.js"></script>
+</body>
+</html>
