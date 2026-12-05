@@ -3,14 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Manuel Huerta - Environmental Data Scientist</title>
+    <title>Manuel Huerta | Environmental Data Scientist &amp; Geospatial Analyst</title>
+    <meta name="description" content="Portfolio of Manuel Huerta — Environmental Data Scientist &amp; Geospatial Analyst based in Vienna, Austria. Specializing in Geospatial ML, Earth Observation, Python Data Pipelines, and Environmental Modeling.">
+    <meta name="author" content="Manuel Huerta">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maniconaji.github.io/">
+    <meta property="og:title" content="Manuel Huerta | Environmental Data Scientist &amp; Geospatial Analyst">
+    <meta property="og:description" content="Turning spatial, climate, and sensor data into sustainability insights. Geospatial ML, Earth Observation, Python, PostGIS, QGIS, and ESG Data Analytics.">
+    <meta property="og:image" content="https://maniconaji.github.io/assets/img/showcase/map_d04_austria_heat.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='28'%3EMH%3C/text%3E%3C/svg%3E">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary: #2563eb; 
-            --secondary: #1e293b;
+            --primary: #2563eb;
+            --secondary: #0f172a;
             --bg: #f8fafc;
         }
         body {
@@ -21,64 +37,138 @@
         }
         .mono { font-family: 'JetBrains Mono', monospace; }
         .hero-gradient {
-            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            background: radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+                        linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
         }
         .project-card {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.35s ease;
         }
         .project-card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 30px 60px -12px rgba(37, 99, 235, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.14);
+            border-color: rgba(37, 99, 235, 0.25);
+        }
+        .gallery-card {
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
         }
         .skill-tag {
-            background: rgba(37, 99, 235, 0.1);
+            background: rgba(37, 99, 235, 0.09);
             color: var(--primary);
+        }
+        .filter-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .lang-btn.active {
+            background-color: #2563eb;
+            color: #ffffff;
         }
         section {
             scroll-margin-top: 5rem;
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
 
-    <!-- Navegación -->
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold shadow-lg shadow-blue-200">MH</div>
-                    <span class="font-bold text-xl tracking-tight text-slate-800 italic">Portfolio - <span class="text-blue-600">Manuel Huerta</span></span>
+                <a href="#hero" class="flex items-center space-x-2.5 group">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold shadow-md shadow-blue-200 group-hover:bg-blue-700 transition-colors">MH</div>
+                    <span class="font-bold text-lg tracking-tight text-slate-800">Manuel <span class="text-blue-600">Huerta</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600">
+                    <a href="#about" data-i18n="nav.about" class="hover:text-blue-600 transition-colors">About</a>
+                    <a href="#projects" data-i18n="nav.projects" class="hover:text-blue-600 transition-colors">Projects</a>
+                    <a href="#gallery" data-i18n="nav.gallery" class="hover:text-blue-600 transition-colors">Map Gallery</a>
+                    <a href="#skills" data-i18n="nav.skills" class="hover:text-blue-600 transition-colors">Tech Stack</a>
+
+                    <!-- Language Toggle -->
+                    <div class="inline-flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="en" class="lang-btn active px-2.5 py-1 text-xs font-bold rounded-full transition-colors">EN</button>
+                        <button type="button" data-lang="de" class="lang-btn px-2.5 py-1 text-xs font-bold rounded-full text-slate-600 hover:text-slate-900 transition-colors">DE</button>
+                    </div>
+
+                    <a href="#contact" data-i18n="nav.contact" class="px-5 py-2 bg-slate-900 text-white rounded-full hover:bg-blue-600 transition-all">Contact</a>
                 </div>
-                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
-                    <a href="#about" class="hover:text-blue-600 transition-colors">About</a>
-                    <a href="#projects" class="hover:text-blue-600 transition-colors">Projects</a>
-                    <a href="#skills" class="hover:text-blue-600 transition-colors">Technical Stack</a>
-                    <a href="#contact" class="px-5 py-2 bg-slate-900 text-white rounded-full hover:bg-blue-600 transition-all transform hover:scale-105">Contact</a>
+
+                <!-- Mobile Controls -->
+                <div class="flex md:hidden items-center gap-2">
+                    <div class="inline-flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="en" class="lang-btn active px-2.5 py-1 text-xs font-bold rounded-full transition-colors">EN</button>
+                        <button type="button" data-lang="de" class="lang-btn px-2.5 py-1 text-xs font-bold rounded-full text-slate-600 transition-colors">DE</button>
+                    </div>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
             </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#about" data-i18n="nav.about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">About</a>
+            <a href="#projects" data-i18n="nav.projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Projects</a>
+            <a href="#gallery" data-i18n="nav.gallery" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Map Gallery</a>
+            <a href="#skills" data-i18n="nav.skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Tech Stack</a>
+            <a href="#contact" data-i18n="nav.contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-white bg-slate-900 text-center">Contact</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header id="hero" class="pt-40 pb-16 px-4 hero-gradient overflow-hidden">
+    <header id="hero" class="pt-36 pb-20 px-4 hero-gradient overflow-hidden">
         <div class="max-w-5xl mx-auto text-center relative">
-            <div class="inline-block px-4 py-1.5 mb-8 text-xs font-bold tracking-widest text-blue-700 uppercase bg-blue-100 rounded-full border border-blue-200">
-                Environmental Engineer ➔ Data Scientist
+            <div data-i18n="hero.badge" class="inline-block px-4 py-1.5 mb-7 text-xs font-bold tracking-widest text-blue-700 uppercase bg-blue-100/80 rounded-full border border-blue-200">
+                Environmental Data Scientist · Geospatial ML &amp; Earth Observation
             </div>
-            <h1 class="text-5xl md:text-7xl font-black text-slate-900 mb-8 leading-[1.1] tracking-tight">
-                Engineering Domain + <br><span class="text-blue-600 underline decoration-blue-200 underline-offset-8">Data Intelligence.</span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-slate-900 mb-7 leading-[1.08] tracking-tight">
+                <span data-i18n="hero.title1">Spatial &amp; Climate Data</span><br>
+                <span data-i18n="hero.title2" class="text-blue-600 underline decoration-blue-200 underline-offset-8">into Sustainability Insights.</span>
             </h1>
-            <p class="text-lg md:text-xl text-slate-600 mb-12 leading-relaxed max-w-3xl mx-auto font-light">
-                <strong>Environmental Engineer</strong> with a focus on <strong>Environmental Informatics</strong>. 
-                Bridging the gap between complex industrial processes and predictive modeling.
+            <p data-i18n="hero.subtitle" class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-3xl mx-auto font-normal">
+                Environmental Process Specialist &amp; <strong>Environmental Data Scientist</strong> based in <strong>Vienna, Austria</strong> (M.Sc. Candidate in Energy &amp; Environmental Management). Combining <strong>Geospatial ML</strong>, <strong>Earth Observation</strong>, and <strong>Python Data Pipelines</strong> to solve real-world climate and sustainability challenges.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-5">
-                <a href="#projects" class="w-full sm:w-auto px-10 py-5 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 shadow-2xl shadow-blue-200 transition-all text-lg transform hover:-translate-y-1">
-                    Explore Work
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#projects" data-i18n="hero.ctaProjects" class="w-full sm:w-auto px-8 py-4 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 shadow-xl shadow-blue-200 transition-all text-base transform hover:-translate-y-0.5">
+                    Explore Projects
                 </a>
-                <a href="https://github.com/maniconaji" target="_blank" class="w-full sm:w-auto px-10 py-5 bg-white border border-slate-200 text-slate-700 font-bold rounded-2xl hover:bg-slate-50 transition-all text-lg flex items-center justify-center transform hover:-translate-y-1">
+                <a href="#gallery" data-i18n="hero.ctaGallery" class="w-full sm:w-auto px-8 py-4 bg-white border border-slate-200 text-slate-800 font-bold rounded-2xl hover:border-blue-300 hover:text-blue-600 transition-all text-base transform hover:-translate-y-0.5">
+                    Map &amp; Viz Gallery
+                </a>
+                <a href="https://github.com/maniconaji" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800 transition-all text-base flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
                     GitHub
                 </a>
+            </div>
+
+            <!-- Credibility Highlights Strip -->
+            <div class="mt-14 pt-8 border-t border-slate-200/70 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-center">
+                <div class="px-3 py-2">
+                    <div data-i18n="hero.stat1Val" class="text-sm font-extrabold text-slate-900">Vienna, Austria</div>
+                    <div data-i18n="hero.stat1" class="text-xs text-slate-500 mt-0.5">M.Sc. Candidate · DACH &amp; EU</div>
+                </div>
+                <div class="px-3 py-2">
+                    <div class="text-sm font-extrabold text-slate-900">ES · EN (C1) · DE (B2/C1)</div>
+                    <div data-i18n="hero.stat2" class="text-xs text-slate-500 mt-0.5">Multilingual Profile</div>
+                </div>
+                <div class="px-3 py-2">
+                    <div class="text-sm font-extrabold text-slate-900">100 / 100</div>
+                    <div data-i18n="hero.stat3" class="text-xs text-slate-500 mt-0.5">UTFSM Wave Energy Thesis</div>
+                </div>
+                <div class="px-3 py-2">
+                    <div data-i18n="hero.stat4Val" class="text-sm font-extrabold text-slate-900">-70% Time · +200% Data</div>
+                    <div data-i18n="hero.stat4" class="text-xs text-slate-500 mt-0.5">Automated ETL Pipelines</div>
+                </div>
             </div>
         </div>
     </header>
@@ -87,48 +177,48 @@
     <section id="about" class="py-24 px-4 bg-white border-y border-slate-100">
         <div class="max-w-6xl mx-auto">
             <div class="grid lg:grid-cols-12 gap-12 items-start">
-                
-                <!-- Columna Izquierda: Perfil e Identidad (Unida) -->
+                <!-- Left Column: Profile -->
                 <div class="lg:col-span-7">
-                    <!-- Fila Superior: Foto + Título -->
-                    <div class="flex items-center gap-6 mb-10">
+                    <div class="flex items-center gap-6 mb-8">
                         <div class="relative shrink-0">
                             <div class="absolute inset-0 bg-blue-600 rounded-full blur-xl opacity-10 scale-110"></div>
-                            <img src="assets/img/CV_Foto06.JPEG" alt="Manuel Huerta" class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-4 border-blue-50 shadow-xl relative z-10">
+                            <img src="assets/img/profile_2026.jpg" alt="Manuel Huerta" class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover object-top border-4 border-blue-50 shadow-xl relative z-10">
                         </div>
                         <div>
-                            <h2 class="text-3xl md:text-5xl font-black text-slate-900 leading-tight">Professional <br><span class="text-blue-600">Trajectory.</span></h2>
+                            <h2 class="text-3xl md:text-5xl font-black text-slate-900 leading-tight">
+                                <span data-i18n="about.title1">Professional</span><br>
+                                <span data-i18n="about.title2" class="text-blue-600">Trajectory.</span>
+                            </h2>
                         </div>
                     </div>
-                    
-                    <!-- Texto Descriptivo Abajo -->
-                    <div class="space-y-6 text-slate-600 leading-relaxed text-base md:text-lg pr-4">
-                        <p>
-                            I am an <strong>Environmental Engineer</strong> from UTFSM (Chile), graduated with maximum distinction. My journey has taken me from lead industrial process engineering to the heart of Europe.
+
+                    <div class="space-y-5 text-slate-600 leading-relaxed text-base md:text-lg pr-0 lg:pr-4">
+                        <p data-i18n="about.p1">
+                            Trained in <strong>Environmental Process Technology</strong> at UTFSM (Chile, thesis 100/100) and currently pursuing a part-time <strong>M.Sc. in Energy &amp; Environmental Management</strong> at Hochschule Burgenland (Austria), I focus on <strong>Environmental Data Science</strong> and <strong>Geospatial Analytics</strong>.
                         </p>
-                        <p>
-                            Currently based in <strong>Vienna, Austria</strong>, I am deepening my expertise in Environmental Informatics. My background includes managing large-scale research projects where I implemented digital transformation and automated ETL pipelines, reducing manual efforts by up to 70%.
+                        <p data-i18n="about.p2">
+                            My experience spans automated ETL pipelines at CCTVAL (cutting processing time by 70% while tripling data volume), neural-network spectral modeling, interactive Python/Power BI dashboards, and open-source Earth Observation workflows using <strong>Python</strong> (GeoPandas, Xarray, GDAL, Scikit-learn), <strong>PostGIS</strong>, <strong>GEE</strong>, and <strong>QGIS</strong>—complemented by ESG/CSRD data analytics.
                         </p>
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Tarjetas de Logros -->
-                <div class="lg:col-span-5 grid sm:grid-cols-2 gap-4 mt-8 lg:mt-0">
-                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-2 text-sm">Digital Transformation</h4>
-                        <p class="text-xs text-slate-500">Led 4 industrial research projects at CCTVAL, translating operational requirements into technical specifications.</p>
+                <!-- Right Column: Achievement Cards -->
+                <div class="lg:col-span-5 grid sm:grid-cols-2 gap-4 mt-4 lg:mt-0">
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
+                        <h3 data-i18n="about.card1Title" class="font-bold text-slate-900 mb-2 text-sm">Digital Transformation</h3>
+                        <p data-i18n="about.card1Text" class="text-xs text-slate-500 leading-relaxed">Led 4 industrial R&amp;D projects at CCTVAL, building automated ETL pipelines and reducing manual laboratory effort by up to 70%.</p>
                     </div>
-                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-2 text-sm">Climate Modeling</h4>
-                        <p class="text-xs text-slate-500">Expertise in pollutant dispersion (AERMOD, CALPUFF) and impact assessments (EIA/DIA).</p>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
+                        <h3 data-i18n="about.card2Title" class="font-bold text-slate-900 mb-2 text-sm">Geospatial &amp; Climate Modeling</h3>
+                        <p data-i18n="about.card2Text" class="text-xs text-slate-500 leading-relaxed">Hands-on work with ERA5-Land, Sentinel-2, Copernicus DEM, H3 spatial indexing, QGIS, SWAN, OpenFOAM, and AERMOD/CALPUFF.</p>
                     </div>
-                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-2 text-sm">Multilingual</h4>
-                        <p class="text-xs text-slate-500">Spanish (Native), German (C1 - Proficient), English (B2 - Fluent).</p>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
+                        <h3 data-i18n="about.card3Title" class="font-bold text-slate-900 mb-2 text-sm">Multilingual</h3>
+                        <p data-i18n="about.card3Text" class="text-xs text-slate-500 leading-relaxed">Spanish (Native), German (C1 — Proficient), English (B2 — Fluent). Ready for international and DACH teams.</p>
                     </div>
-                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-2 text-sm">Academic Excellence</h4>
-                        <p class="text-xs text-slate-500">Distinción Máxima (100/100) in thesis on wave energy potential modeling.</p>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
+                        <h3 data-i18n="about.card4Title" class="font-bold text-slate-900 mb-2 text-sm">Academic Excellence</h3>
+                        <p data-i18n="about.card4Text" class="text-xs text-slate-500 leading-relaxed">Distinción Máxima (100/100) in thesis on spatial-temporal wave energy potential modeling along the central Chilean coast.</p>
                     </div>
                 </div>
             </div>
@@ -136,188 +226,145 @@
     </section>
 
     <!-- Core Projects Section -->
-    <section id="projects" class="py-24 px-4 bg-white">
+    <section id="projects" class="py-24 px-4 bg-slate-50/70">
         <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
                 <div>
-                    <h2 class="text-4xl font-black text-slate-900 mb-4">Core Projects</h2>
-                    <p class="text-slate-600 max-w-xl text-lg">Harnessing data for industrial efficiency and environmental sustainability.</p>
+                    <h2 data-i18n="projects.title" class="text-4xl font-black text-slate-900 mb-3">Featured Projects</h2>
+                    <p data-i18n="projects.subtitle" class="text-slate-600 max-w-2xl text-base md:text-lg">
+                        End-to-end geospatial pipelines, machine learning benchmarks, physical simulations, and automated workflows from 2022 to 2026.
+                    </p>
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                
-                <!-- Project: Multispectral ETL -->
-                <article class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden flex flex-col group shadow-sm">
-                    <div class="h-48 bg-slate-900 overflow-hidden relative">
-                        <img src="https://www.mdpi.com/sensors/sensors-22-09790/article_deploy/html/images/sensors-22-09790-g001.png" 
-                             alt="Multispectral Analyzer Technical Diagram" 
-                             class="w-full h-full object-contain p-4 bg-white group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-black/5 group-hover:opacity-0 transition-opacity"></div>
-                        <div class="absolute bottom-4 left-4 z-10">
-                            <span class="text-[9px] uppercase font-black tracking-widest bg-blue-600 text-white px-2 py-1 rounded shadow-lg">ETL & Automation</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-lg font-bold mb-3 text-slate-900 group-hover:text-blue-600">Multispectral ETL Pipeline</h3>
-                        <p class="text-slate-500 text-xs mb-4 leading-relaxed">
-                            Automated data pipelines for image-based copper analyzers. Reduced manual effort by <strong>70%</strong> using Python and FFmpeg.
-                        </p>
-                        <ul class="flex flex-wrap gap-2 mb-6 mt-auto text-[10px] font-bold uppercase mono">
-                            <li class="skill-tag px-2 py-0.5 rounded-full">Python</li>
-                            <li class="skill-tag px-2 py-0.5 rounded-full">FFmpeg</li>
-                        </ul>
-                        <a href="https://github.com/maniconaji/captureimages" target="_blank" class="flex items-center text-slate-900 text-sm font-bold">
-                            View Repo <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project: AI in Water -->
-                <article class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden flex flex-col group shadow-sm">
-                    <div class="h-48 bg-blue-900 overflow-hidden relative text-center">
-                        <img src="https://thecsruniverse.com/adminxsafe/uploads/EcoLab.jpg" 
-                             alt="Water Management Lab & Field Work" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-black/40 group-hover:opacity-20 transition-opacity"></div>
-                        <div class="absolute bottom-4 left-4 z-10 text-left">
-                            <span class="text-[9px] uppercase font-black tracking-widest bg-blue-600 text-white px-2 py-1 rounded shadow-lg">Water AI</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-lg font-bold mb-3 text-slate-900 group-hover:text-blue-600">Hydrological Analytics</h3>
-                        <p class="text-slate-500 text-xs mb-4 leading-relaxed">
-                            Applying AI to optimize water management. Models developed for concentration analysis and data integrity in hydrological cycles.
-                        </p>
-                        <ul class="flex flex-wrap gap-2 mb-6 mt-auto text-[10px] font-bold uppercase mono">
-                            <li class="skill-tag px-2 py-0.5 rounded-full">ML</li>
-                            <li class="skill-tag px-2 py-0.5 rounded-full">Hydrology</li>
-                        </ul>
-                        <a href="https://github.com/maniconaji/desafio_AInwater" target="_blank" class="flex items-center text-slate-900 text-sm font-bold">
-                            View Repo <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project: Price Challenge -->
-                <article class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden flex flex-col group shadow-sm">
-                    <div class="h-48 bg-slate-900 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=1000" 
-                             alt="Market Price Forecasting" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-black/40 group-hover:opacity-20 transition-opacity"></div>
-                        <div class="absolute bottom-4 left-4 z-10">
-                            <span class="text-[9px] uppercase font-black tracking-widest bg-blue-900 text-white px-2 py-1 rounded shadow-lg">Forecasting</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-lg font-bold mb-3 text-slate-900 group-hover:text-blue-600">Market Pricing Challenge</h3>
-                        <p class="text-slate-500 text-xs mb-4 leading-relaxed">
-                            Price prediction models for Spike challenge using time-series analysis and advanced feature engineering.
-                        </p>
-                        <ul class="flex flex-wrap gap-2 mb-8 mt-auto text-[10px] font-bold uppercase mono">
-                            <li class="skill-tag px-2 py-0.5 rounded-full">Series</li>
-                            <li class="skill-tag px-2 py-0.5 rounded-full">Forecasting</li>
-                        </ul>
-                        <a href="https://github.com/maniconaji/desafio_spike_precios" target="_blank" class="flex items-center text-slate-900 text-sm font-bold">
-                            View Repo <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project: 30-Day Chart Challenge -->
-                <article class="project-card bg-white border border-slate-100 rounded-3xl overflow-hidden flex flex-col group shadow-sm">
-                    <div class="h-48 bg-slate-200 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000" 
-                             alt="Data Viz Showcase" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-black/40 group-hover:opacity-20 transition-opacity"></div>
-                        <div class="absolute bottom-4 left-4 z-10">
-                            <span class="text-[9px] uppercase font-black tracking-widest bg-blue-600 text-white px-2 py-1 rounded shadow-lg">Visualization</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-lg font-bold mb-3 text-slate-900 group-hover:text-blue-600">30-Day Chart Challenge</h3>
-                        <p class="text-slate-500 text-xs mb-4 leading-relaxed">
-                            Data storytelling through 30 environmental visualizations using Seaborn, Matplotlib, and Plotly.
-                        </p>
-                        <ul class="flex flex-wrap gap-2 mb-8 mt-auto text-[10px] font-bold uppercase mono">
-                            <li class="skill-tag px-2 py-0.5 rounded-full">Storytelling</li>
-                            <li class="skill-tag px-2 py-0.5 rounded-full">Viz Stack</li>
-                        </ul>
-                        <a href="https://github.com/maniconaji/30DayChartChallenge2026" target="_blank" class="flex items-center text-slate-900 text-sm font-bold">
-                            View Repo <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </a>
-                    </div>
-                </article>
+            <!-- Category Filter Pills -->
+            <div id="project-filters" class="flex flex-wrap gap-2.5 mb-12" role="tablist" aria-label="Project categories">
+                <button type="button" data-filter="all" data-i18n="filters.all" class="filter-btn active px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-400 transition-all">All</button>
+                <button type="button" data-filter="geospatial" data-i18n="filters.geospatial" class="filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-400 transition-all">Geospatial &amp; Climate</button>
+                <button type="button" data-filter="ml" data-i18n="filters.ml" class="filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-400 transition-all">Machine Learning</button>
+                <button type="button" data-filter="dataviz" data-i18n="filters.dataviz" class="filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-400 transition-all">Data Visualization</button>
+                <button type="button" data-filter="engineering" data-i18n="filters.engineering" class="filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-400 transition-all">Modeling &amp; ETL</button>
             </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- Visual & Cartography Gallery Section -->
+    <section id="gallery" class="py-24 px-4 bg-white border-y border-slate-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span data-i18n="gallery.eyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-600">Selected Visual Outputs</span>
+                    <h2 data-i18n="gallery.title" class="text-4xl font-black text-slate-900 mt-2 mb-3">Map &amp; Data Viz Gallery</h2>
+                    <p data-i18n="gallery.subtitle" class="text-slate-600 max-w-2xl text-base">
+                        Original cartography, climate reanalysis maps, and environmental visualizations produced with Python, QGIS, and Copernicus datasets. Click any visual to inspect full details.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dynamic Gallery Grid -->
+            <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
     <!-- Technical Stack Section -->
-    <section id="skills" class="py-24 px-4 bg-slate-950 text-white relative">
+    <section id="skills" class="py-24 px-4 bg-slate-950 text-white relative overflow-hidden">
         <div class="max-w-6xl mx-auto relative z-10">
-            <div class="grid lg:grid-cols-2 gap-20 items-center">
-                <div>
-                    <h2 class="text-4xl font-black mb-8 leading-tight">Technical <br><span class="text-blue-500">Infrastructure.</span></h2>
-                    <p class="text-slate-400 text-lg mb-12 max-w-md">Bridging environmental science and computational intelligence with a modern tech stack.</p>
-                    <div class="grid grid-cols-2 gap-x-8 gap-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                            <span class="text-sm text-slate-300">Python / R / MATLAB</span>
+            <div class="max-w-2xl mb-14">
+                <span data-i18n="skills.eyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-400">Verified Across Repositories</span>
+                <h2 class="text-4xl font-black mt-2 mb-4 leading-tight">
+                    <span data-i18n="skills.title1">Technical</span> <span data-i18n="skills.title2" class="text-blue-500">Infrastructure.</span>
+                </h2>
+                <p data-i18n="skills.subtitle" class="text-slate-400 text-base md:text-lg">
+                    Tools and frameworks actively used across my geospatial, machine learning, and physical modeling projects.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Domain 1: Geospatial & Remote Sensing -->
+                <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 hover:border-blue-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                            <span class="text-sm text-slate-300">QGIS / ArcGIS / GEE</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                            <span class="text-sm text-slate-300">AERMOD / CALPUFF</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                            <span class="text-sm text-slate-300">SQL / PostgreSQL</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                            <span class="text-sm text-slate-300">Power BI / Tableau</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                            <span class="text-sm text-slate-300">GitHub CI/CD / Linux</span>
-                        </div>
+                        <h3 data-i18n="skills.d1Title" class="text-lg font-bold text-white">Geospatial &amp; Remote Sensing</h3>
+                    </div>
+                    <p data-i18n="skills.d1Desc" class="text-xs text-slate-400 mb-5 leading-relaxed">Raster/vector pipelines, satellite spectral indices, viewshed analysis, and hexagonal spatial aggregation.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">GeoPandas</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">Xarray / rioxarray</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">GDAL / Rasterio</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">PostGIS</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">QGIS / PyQGIS</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">Google Earth Engine</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">H3 / OSMnx</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">Zarr / netCDF4 / PyGRIB</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">Sentinel-2 / ERA5-Land</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">Cartopy</span>
                     </div>
                 </div>
 
-                <div class="bg-slate-900 p-10 rounded-[2.5rem] border border-slate-800 shadow-2xl">
-                    <div class="space-y-8">
-                        <div>
-                            <div class="flex justify-between mb-3 text-[10px] uppercase font-bold text-slate-400">
-                                <span>Data Science (Pandas, PyTorch, ML)</span>
-                                <span class="text-blue-500">95%</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div class="bg-blue-500 h-full w-[95%]"></div>
-                            </div>
+                <!-- Domain 2: Data Science & Machine Learning -->
+                <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 hover:border-blue-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                         </div>
-                        <div>
-                            <div class="flex justify-between mb-3 text-[10px] uppercase font-bold text-slate-400">
-                                <span>Environmental Modeling & GIS</span>
-                                <span class="text-blue-500">92%</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div class="bg-blue-500 h-full w-[92%]"></div>
-                            </div>
+                        <h3 data-i18n="skills.d2Title" class="text-lg font-bold text-white">Data Science &amp; Machine Learning</h3>
+                    </div>
+                    <p data-i18n="skills.d2Desc" class="text-xs text-slate-400 mb-5 leading-relaxed">Fast columnar analytics, regression &amp; time-series forecasting, unsupervised clustering, and interactive dashboards.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">Python</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">Polars</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">Pandas</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">DuckDB</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">Scikit-learn</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">XGBoost / LightGBM / CatBoost</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">TensorFlow / Keras</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">Streamlit</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700">SQL / PostgreSQL</span>
+                    </div>
+                </div>
+
+                <!-- Domain 3: Environmental & Physical Modeling -->
+                <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 hover:border-blue-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
                         </div>
-                        <div>
-                            <div class="flex justify-between mb-3 text-[10px] uppercase font-bold text-slate-400">
-                                <span>Industrial Process Control</span>
-                                <span class="text-blue-500">88%</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div class="bg-blue-500 h-full w-[88%]"></div>
-                            </div>
+                        <h3 data-i18n="skills.d3Title" class="text-lg font-bold text-white">Environmental &amp; Physical Modeling</h3>
+                    </div>
+                    <p data-i18n="skills.d3Desc" class="text-xs text-slate-400 mb-5 leading-relaxed">Numerical simulation of coastal waves, fluid dynamics, atmospheric dispersion, and weather systems.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">SWAN (Wave Modeling)</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">OpenFOAM (CFD)</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">ParaView</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">WRF</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">AERMOD / CALPUFF</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">R / MATLAB</span>
+                    </div>
+                </div>
+
+                <!-- Domain 4: Engineering & Reproducibility -->
+                <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 hover:border-blue-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
                         </div>
+                        <h3 data-i18n="skills.d4Title" class="text-lg font-bold text-white">Engineering, Viz &amp; Reproducibility</h3>
+                    </div>
+                    <p data-i18n="skills.d4Desc" class="text-xs text-slate-400 mb-5 leading-relaxed">Clean project architecture, automated linting/testing, publication-grade visualization, and industrial ETL.</p>
+                    <div class="flex flex-wrap gap-2 mono text-xs">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Git / GitHub</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Conda / Mamba</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Makefile / CCDS</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Ruff / pytest</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Matplotlib / Plotly / Seaborn</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">FFmpeg</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Linux</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Power BI / Tableau</span>
                     </div>
                 </div>
             </div>
@@ -327,47 +374,605 @@
     <!-- Footer / Contact Section -->
     <footer id="contact" class="py-24 bg-white border-t border-slate-100">
         <div class="max-w-6xl mx-auto px-4 text-center">
-            <h2 class="text-4xl font-black text-slate-900 mb-6">Let's solve <br><span class="text-blue-600">Environmental Challenges.</span></h2>
-            
-            <div class="flex flex-wrap justify-center gap-4 mt-12 mb-16">
-                <a href="mailto:manuel.huerta@gmx.at" class="px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-blue-600 transition-all shadow-xl transform hover:-translate-y-1 flex items-center">
+            <h2 class="text-4xl font-black text-slate-900 mb-5">
+                <span data-i18n="contact.title1">Let's solve</span><br>
+                <span data-i18n="contact.title2" class="text-blue-600">Environmental Challenges.</span>
+            </h2>
+            <p data-i18n="contact.subtitle" class="text-slate-500 max-w-xl mx-auto text-base">
+                Open to Environmental Data Science, GIS/Geospatial Analytics, and Environmental Informatics roles in Vienna, Austria, or remote across Europe.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mt-10 mb-14">
+                <a href="mailto:manuel.huerta@gmx.at" class="px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-blue-600 transition-all shadow-xl transform hover:-translate-y-0.5 flex items-center">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L22 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    Email Me
+                    <span data-i18n="contact.emailBtn">Email Me</span>
                 </a>
-                
-                <a href="Huerta_Manuel_Lebenslauf.pdf" download="Huerta_Manuel_Lebenslauf.pdf" class="px-8 py-4 bg-blue-100 text-blue-700 font-bold rounded-2xl hover:bg-blue-200 transition-all border border-blue-200 transform hover:-translate-y-1 flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4-4v12"/></svg>
-                    Download CV
+
+                <a href="https://www.linkedin.com/in/manuel-huerta-quian/" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 transition-all shadow-xl shadow-blue-200 transform hover:-translate-y-0.5 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    <span data-i18n="contact.linkedinBtn">Connect on LinkedIn</span>
                 </a>
             </div>
 
             <!-- Social Links -->
-            <div class="flex flex-wrap justify-center gap-6 mb-12">
-                <a href="https://www.linkedin.com/in/manuel-huerta-quian/" target="_blank" class="text-slate-500 hover:text-blue-600 font-bold transition-colors">LinkedIn</a>
-                <a href="https://www.xing.com/profile/Manuel_HuertaQuian" target="_blank" class="text-slate-500 hover:text-blue-600 font-bold transition-colors">Xing</a>
-                <a href="https://github.com/maniconaji" target="_blank" class="text-slate-500 hover:text-blue-600 font-bold transition-colors">GitHub</a>
+            <div class="flex flex-wrap justify-center gap-8 mb-12 text-sm">
+                <a href="https://www.linkedin.com/in/manuel-huerta-quian/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-blue-600 font-bold transition-colors">LinkedIn</a>
+                <a href="https://github.com/maniconaji" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-blue-600 font-bold transition-colors">GitHub</a>
+                <a href="mailto:manuel.huerta@gmx.at" class="text-slate-500 hover:text-blue-600 font-bold transition-colors">manuel.huerta@gmx.at</a>
             </div>
 
-            <div class="mt-16 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-slate-400 text-xs tracking-widest uppercase font-bold">
-                <p>&copy; 2026 Manuel Huerta - Environmental Engineer & Data Scientist</p>
-                <p class="mt-2 md:mt-0">Vienna, Austria</p>
+            <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-slate-400 text-xs tracking-widest uppercase font-bold">
+                <p data-i18n="contact.copyright">&copy; 2026 Manuel Huerta — Environmental Data Scientist &amp; Geospatial Analyst</p>
+                <p data-i18n="contact.location" class="mt-2 md:mt-0">Vienna, Austria</p>
             </div>
         </div>
     </footer>
 
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <button id="lightbox-close" type="button" aria-label="Close" class="absolute top-4 right-4 md:top-6 md:right-6 z-20 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-blue-600 border border-white/25 text-white shadow-xl flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <button id="lightbox-prev" type="button" aria-label="Previous" class="absolute left-3 md:left-6 z-20 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-blue-600 border border-white/25 text-white shadow-xl flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <button id="lightbox-next" type="button" aria-label="Next" class="absolute right-3 md:right-6 z-20 w-11 h-11 rounded-full bg-slate-900/85 hover:bg-blue-600 border border-white/25 text-white shadow-xl flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="max-w-5xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="bg-slate-950 flex items-center justify-center overflow-hidden p-3 md:p-5 flex-1 min-h-0">
+                <img id="lightbox-img" src="" alt="" class="max-h-[65vh] w-auto object-contain rounded-xl">
+            </div>
+            <div class="p-5 md:p-6 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+                <div>
+                    <div id="lightbox-tag" class="text-[11px] font-bold uppercase tracking-widest text-blue-400 mono mb-1"></div>
+                    <h3 id="lightbox-title" class="text-lg md:text-xl font-bold"></h3>
+                    <p id="lightbox-desc" class="text-xs md:text-sm text-slate-400 mt-1"></p>
+                    <p id="lightbox-meta" class="text-[11px] text-slate-500 mono mt-2"></p>
+                </div>
+                <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center justify-center gap-1.5">
+                    <span data-i18n="common.viewRepo">View Repo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop,
-                        behavior: 'smooth'
-                    });
+        const TRANSLATIONS = {
+            en: {
+                "nav.about": "About",
+                "nav.projects": "Projects",
+                "nav.gallery": "Map Gallery",
+                "nav.skills": "Tech Stack",
+                "nav.contact": "Contact",
+                "hero.badge": "Environmental Data Scientist · Geospatial ML & Earth Observation",
+                "hero.title1": "Spatial &amp; Climate Data",
+                "hero.title2": "into Sustainability Insights.",
+                "hero.subtitle": "Environmental Process Specialist &amp; <strong>Environmental Data Scientist</strong> based in <strong>Vienna, Austria</strong> (M.Sc. Candidate in Energy &amp; Environmental Management). Combining <strong>Geospatial ML</strong>, <strong>Earth Observation</strong>, and <strong>Python Data Pipelines</strong> to solve real-world climate and sustainability challenges.",
+                "hero.ctaProjects": "Explore Projects",
+                "hero.ctaGallery": "Map & Viz Gallery",
+                "hero.stat1Val": "Vienna, Austria",
+                "hero.stat1": "M.Sc. Candidate · DACH & EU",
+                "hero.stat2": "Multilingual Profile",
+                "hero.stat3": "UTFSM Wave Energy Thesis",
+                "hero.stat4Val": "-70% Time · +200% Data",
+                "hero.stat4": "Automated ETL Pipelines",
+                "about.title1": "Professional",
+                "about.title2": "Trajectory.",
+                "about.p1": "Trained in <strong>Environmental Process Technology</strong> at UTFSM (Chile, thesis 100/100) and currently pursuing a part-time <strong>M.Sc. in Energy &amp; Environmental Management</strong> at Hochschule Burgenland (Austria), I focus on <strong>Environmental Data Science</strong> and <strong>Geospatial Analytics</strong>.",
+                "about.p2": "My experience spans automated ETL pipelines at CCTVAL (cutting processing time by 70% while tripling data volume), neural-network spectral modeling, interactive Python/Power BI dashboards, and open-source Earth Observation workflows using <strong>Python</strong> (GeoPandas, Xarray, GDAL, Scikit-learn), <strong>PostGIS</strong>, <strong>GEE</strong>, and <strong>QGIS</strong>—complemented by ESG/CSRD data analytics.",
+                "about.card1Title": "Data Pipelines & Industrial ML",
+                "about.card1Text": "Led 4 digital transformation R&D projects at CCTVAL, building automated ETL pipelines (-70% time, +200% data volume), interactive dashboards, and spectral ML workflows.",
+                "about.card2Title": "Geospatial ML & Earth Observation",
+                "about.card2Text": "End-to-end spatial workflows with Sentinel-2, Landsat LST, ERA5-Land, Copernicus DEM, PostGIS, GEE, GDAL, H3, and QGIS—backed by ECMWF Earth Systems ML training.",
+                "about.card3Title": "Academic & Continuous Focus",
+                "about.card3Text": "M.Sc. Candidate in Energy & Environmental Management (Hochschule Burgenland) · UTFSM thesis (100/100) in SWAN wave modeling · Certified in Deep Learning, Power BI, PostgreSQL & MLOps.",
+                "about.card4Title": "Multilingual · Vienna-Based",
+                "about.card4Text": "Spanish (Native), English (C1 — EF SET Certified), German (B2 ÖSD Certified, C1 courses completed). Full EU work permit in Austria.",
+                "projects.title": "Featured Projects",
+                "projects.subtitle": "End-to-end geospatial pipelines, machine learning benchmarks, physical simulations, and automated workflows from 2022 to 2026.",
+                "filters.all": "All",
+                "filters.geospatial": "Geospatial & Climate",
+                "filters.ml": "Machine Learning",
+                "filters.dataviz": "Data Visualization",
+                "filters.engineering": "Modeling & ETL",
+                "gallery.eyebrow": "Selected Visual Outputs",
+                "gallery.title": "Map & Data Viz Gallery",
+                "gallery.subtitle": "Original cartography, climate reanalysis maps, and environmental visualizations produced with Python, QGIS, and Copernicus datasets. Click any visual to inspect full details.",
+                "skills.eyebrow": "Verified Across Repositories",
+                "skills.title1": "Technical",
+                "skills.title2": "Infrastructure.",
+                "skills.subtitle": "Tools and frameworks actively used across my geospatial, machine learning, and physical modeling projects.",
+                "skills.d1Title": "Geospatial & Remote Sensing",
+                "skills.d1Desc": "Raster/vector pipelines, satellite spectral indices, spatial SQL (PostGIS), viewshed analysis, and H3 aggregation.",
+                "skills.d2Title": "Data Science & Machine Learning",
+                "skills.d2Desc": "Fast columnar analytics, regression & time-series forecasting, unsupervised clustering, and interactive dashboards.",
+                "skills.d3Title": "Environmental & Physical Modeling",
+                "skills.d3Desc": "Numerical simulation of coastal waves, fluid dynamics, atmospheric dispersion, and weather systems.",
+                "skills.d4Title": "Engineering, Viz & Reproducibility",
+                "skills.d4Desc": "Clean project architecture, automated linting/testing, publication-grade visualization, and industrial ETL.",
+                "contact.title1": "Let's solve",
+                "contact.title2": "Environmental Challenges.",
+                "contact.subtitle": "Open to Environmental Data Science, Geospatial Analytics / GIS, and ESG Data Analytics roles in Vienna, Austria, or remote across Europe. Feel free to reach out directly via email or LinkedIn.",
+                "contact.emailBtn": "Email Me",
+                "contact.linkedinBtn": "Connect on LinkedIn",
+                "contact.copyright": "© 2026 Manuel Huerta — Environmental Data Scientist & Geospatial Analyst",
+                "contact.location": "Vienna, Austria",
+                "common.viewRepo": "View Repo",
+                "common.liveDemo": "Live Demo",
+                "common.readThesis": "Read Thesis",
+                "common.viewGallery": "Gallery"
+            },
+            de: {
+                "nav.about": "Über mich",
+                "nav.projects": "Projekte",
+                "nav.gallery": "Kartengalerie",
+                "nav.skills": "Tech-Stack",
+                "nav.contact": "Kontakt",
+                "hero.badge": "Umweltverfahrenstechnik · Environmental Data Science & Geospatial ML",
+                "hero.title1": "Raum- &amp; Klimadaten",
+                "hero.title2": "in Sustainability Insights.",
+                "hero.subtitle": "<strong>Umweltverfahrenstechniker</strong> &amp; <strong>Environmental Data Scientist</strong> mit Sitz in <strong>Wien, Österreich</strong> (berufsbegleitender M.Sc. Energie- und Umweltmanagement). Fokus auf <strong>Geodatenanalyse (GIS)</strong>, <strong>Geospatial ML</strong>, <strong>Fernerkundung</strong> und automatisierte Python-Datenpipelines.",
+                "hero.ctaProjects": "Projekte entdecken",
+                "hero.ctaGallery": "Karten- & Viz-Galerie",
+                "hero.stat1Val": "Wien, Österreich",
+                "hero.stat1": "M.Sc.-Studium · DACH & EU",
+                "hero.stat2": "Mehrsprachiges Profil",
+                "hero.stat3": "UTFSM Wellenenergie-Thesis",
+                "hero.stat4Val": "-70 % Zeit · +200 % Daten",
+                "hero.stat4": "Automatisierte ETL-Pipelines",
+                "about.title1": "Über",
+                "about.title2": "mich.",
+                "about.p1": "Mit einem Abschluss in <strong>Umweltverfahrenstechnik</strong> (UTFSM, Chile; Abschlussarbeit 100/100) und meinem laufenden berufsbegleitenden <strong>M.Sc. in Energie- und Umweltmanagement</strong> an der Hochschule Burgenland verbinde ich Umwelt- und Prozessverständnis mit moderner <strong>Data Science</strong> und <strong>Geodatenanalyse</strong>.",
+                "about.p2": "Meine Praxis umfasst automatisierte ETL-Pipelines am CCTVAL (70 % Zeitersparnis, +200 % Datenvolumen), spektrale ML-Modelle, interaktive Python-/Power-BI-Dashboards sowie Open-Source-Workflows für Erdbeobachtung mit <strong>Python</strong> (GeoPandas, Xarray, GDAL, Scikit-learn), <strong>PostGIS</strong>, <strong>GEE</strong> und <strong>QGIS</strong>—ergänzt durch datengetriebenes ESG-/CSRD-Reporting.",
+                "about.card1Title": "ETL-Pipelines & Data Science",
+                "about.card1Text": "Leitung von 4 Digitalisierungsprojekten am CCTVAL: automatisierte ETL-Prozesse (-70 % Zeit, +200 % Datenvolumen), interaktive Dashboards und spektrale ML-Analysen.",
+                "about.card2Title": "Geospatial ML & Fernerkundung",
+                "about.card2Text": "End-to-End-Geodatenpipelines mit Sentinel-2, Landsat LST, ERA5-Land, Copernicus DEM, PostGIS, GEE, GDAL, H3 und QGIS—inkl. ECMWF-Weiterbildung in Earth Systems ML.",
+                "about.card3Title": "Master & Fachliche Vertiefung",
+                "about.card3Text": "M.Sc. Energie- und Umweltmanagement (Hochschule Burgenland) · UTFSM-Abschlussarbeit (100/100) in SWAN-Wellenmodellierung · Zertifiziert in Deep Learning, Power BI, PostgreSQL & MLOps.",
+                "about.card4Title": "Mehrsprachig · Standort Wien",
+                "about.card4Text": "Spanisch (Muttersprache), Englisch (C1 — EF SET-Zertifikat), Deutsch (B2 ÖSD-Zertifikat, C1-Kurse absolviert). Volle Arbeitserlaubnis in Österreich (EU).",
+                "projects.title": "Ausgewählte Projekte",
+                "projects.subtitle": "End-to-End-Geodatenpipelines, Machine-Learning-Benchmarks, physikalische Simulationen und automatisierte Workflows (2022–2026).",
+                "filters.all": "Alle",
+                "filters.geospatial": "GIS & Klima",
+                "filters.ml": "Machine Learning",
+                "filters.dataviz": "Datenvisualisierung",
+                "filters.engineering": "Modellierung & ETL",
+                "gallery.eyebrow": "Ausgewählte Visualisierungen",
+                "gallery.title": "Karten- & Daten-Galerie",
+                "gallery.subtitle": "Eigene Kartografie, Klimareanalyse-Karten und Umweltvisualisierungen mit Python, QGIS und Copernicus-Daten. Klicken Sie auf eine Grafik für Details.",
+                "skills.eyebrow": "Verifiziert in meinen Repositories",
+                "skills.title1": "Technischer",
+                "skills.title2": "Stack.",
+                "skills.subtitle": "Werkzeuge und Frameworks, die ich aktiv in meinen GIS-, Machine-Learning- und Modellierungsprojekten einsetze.",
+                "skills.d1Title": "Geodaten & Fernerkundung",
+                "skills.d1Desc": "Raster-/Vektor-Pipelines, Satelliten-Spektralindizes, Spatial SQL (PostGIS), Viewshed-Analysen und H3-Aggregation.",
+                "skills.d2Title": "Data Science & Machine Learning",
+                "skills.d2Desc": "Spaltenbasierte Analytik, Regression & Zeitreihenprognosen, Clustering sowie interaktive Dashboards.",
+                "skills.d3Title": "Umwelt- & Physikalische Modellierung",
+                "skills.d3Desc": "Numerische Simulation von Küstenwellen, Strömungsmechanik (CFD), Schadstoffausbreitung und Wettermodellen.",
+                "skills.d4Title": "Engineering, Viz & Reproduzierbarkeit",
+                "skills.d4Desc": "Saubere Projektarchitektur, automatisches Linting/Testing, publikationsreife Grafiken und industrielle ETL-Prozesse.",
+                "contact.title1": "Lassen Sie uns",
+                "contact.title2": "Umweltfragen lösen.",
+                "contact.subtitle": "Offen für Positionen in Environmental Data Science, Geodatenanalyse / GIS und ESG Data Analytics in Wien, Österreich oder remote in Europa. Kontaktieren Sie mich gerne direkt per E-Mail oder LinkedIn.",
+                "contact.emailBtn": "E-Mail senden",
+                "contact.linkedinBtn": "Auf LinkedIn vernetzen",
+                "contact.copyright": "© 2026 Manuel Huerta — Umweltverfahrenstechnik · Environmental Data Science",
+                "contact.location": "Wien, Österreich",
+                "common.viewRepo": "Repository",
+                "common.liveDemo": "Live-Demo",
+                "common.readThesis": "Thesis (PDF)",
+                "common.viewGallery": "Galerie"
+            }
+        };
+
+        const PROJECTS = [
+            {
+                id: "30daymapchallenge",
+                year: "2026",
+                categories: ["geospatial", "dataviz"],
+                badge: { en: "Cartography & GIS", de: "Kartografie & GIS" },
+                image: "assets/img/showcase/map_d04_austria_heat.jpg",
+                imageFit: "object-cover",
+                title: { en: "#30DayMapChallenge 2026", de: "#30DayMapChallenge 2026" },
+                desc: {
+                    en: "Thematic cartography and geospatial pipelines across Austria, Germany, the EU, and Chile—covering ERA5-Land summer heat (H3), EU ETS emissions, Austria's rail network, and a 5 km viewshed in Santiago.",
+                    de: "Thematische Kartografie und Geodatenpipelines für Österreich, Deutschland, die EU und Chile—u. a. ERA5-Land Hitzetage (H3), EU-ETS-Emissionen, Österreichs Bahnnetz und Viewshed-Analyse in Santiago."
+                },
+                tags: ["GeoPandas", "Xarray", "H3", "DuckDB", "QGIS"],
+                repo: "https://github.com/maniconaji/30daymapchallenge",
+                secondaryLink: { href: "#gallery", labelKey: "common.viewGallery", internal: true }
+            },
+            {
+                id: "ey-smart-cities",
+                year: "2025",
+                categories: ["ml", "geospatial"],
+                badge: { en: "Remote Sensing & ML", de: "Fernerkundung & ML" },
+                customHeader: {
+                    gradient: "from-slate-900 via-blue-950 to-emerald-950",
+                    metric: "R² = 0.74",
+                    submetric: { en: "ExtraTrees · 8 Models · NYC UHI", de: "ExtraTrees · 8 Modelle · NYC UHI" },
+                    chips: ["Sentinel-2", "Landsat LST", "NDVI / NDBI / NDWI"]
+                },
+                title: { en: "Urban Heat Island Prediction (EY)", de: "Urban Heat Island Prognose (EY)" },
+                desc: {
+                    en: "2025 EY Open Science AI & Data Challenge: predicting near-surface UHI Index in NYC from Sentinel-2 bands, Landsat LST, and NY Mesonet weather without using raw coordinates as features.",
+                    de: "EY Open Science AI & Data Challenge 2025: Vorhersage des Urban Heat Island Index in NYC mittels Sentinel-2, Landsat LST und NY-Mesonet-Wetterdaten (ohne Rohkoordinaten als Features)."
+                },
+                tags: ["Sentinel-2", "rioxarray", "ExtraTrees", "XGBoost"],
+                repo: "https://github.com/maniconaji/EY_SmarCities"
+            },
+            {
+                id: "thesis-utfsm",
+                year: "2026",
+                categories: ["geospatial", "engineering"],
+                badge: { en: "Wave Modeling · 100/100", de: "Wellenmodellierung · 100/100" },
+                image: "assets/img/P_ALL_median.png",
+                imageFit: "object-contain bg-white p-2",
+                title: { en: "Coastal Wave Energy Potential (UTFSM)", de: "Küsten-Wellenenergiepotenzial (UTFSM)" },
+                desc: {
+                    en: "Numerical study using SWAN third-generation wave model and GEBCO bathymetry along central Chile. Refactored into chunked Zarr stores and Cartopy spatial flux maps (kW/m).",
+                    de: "Numerische Studie mit dem SWAN-Wellenmodell und GEBCO-Bathymetrie für Zentralchile. Modernisiert mit Zarr-Datenspeichern, xarray-Pipelines und Cartopy-Energieflusskarten (kW/m)."
+                },
+                tags: ["SWAN", "Xarray", "Zarr", "Cartopy", "GEBCO"],
+                repo: "https://github.com/maniconaji/thesis_utfsm",
+                secondaryLink: { href: "https://repositorio.usm.cl/bitstream/handle/11673/52828/m18727299-8.pdf", labelKey: "common.readThesis", internal: false }
+            },
+            {
+                id: "30daychartchallenge",
+                year: "2026",
+                categories: ["dataviz"],
+                badge: { en: "Data Storytelling", de: "Data Storytelling" },
+                image: "assets/img/showcase/chart_d03_mosaic.png",
+                imageFit: "object-cover object-top",
+                title: { en: "#30DayChartChallenge 2026", de: "#30DayChartChallenge 2026" },
+                desc: {
+                    en: "Environmental data storytelling using Polars cleaning pipelines and publication-grade Matplotlib/Squarify visualizations on 25 years of Austrian GBIF biodiversity records (2000–2025).",
+                    de: "Umweltdaten-Storytelling mit Polars-Datenpipelines und publikationsreifen Matplotlib/Squarify-Grafiken auf Basis von 25 Jahren österreichischer GBIF-Biodiversitätsdaten (2000–2025)."
+                },
+                tags: ["Polars", "Matplotlib", "Squarify", "GBIF"],
+                repo: "https://github.com/maniconaji/30DayChartChallenge"
+            },
+            {
+                id: "ainwater",
+                year: "2022",
+                categories: ["ml", "engineering"],
+                badge: { en: "Water AI & Dashboard", de: "Wasser-KI & Dashboard" },
+                image: "assets/img/showcase/ainwater_blower_cycle.png",
+                imageFit: "object-contain bg-white p-3",
+                title: { en: "Wastewater Plant Analytics (AInwater)", de: "Kläranlagen-Analytik (AInwater)" },
+                desc: {
+                    en: "Telemetry analysis of a wastewater treatment plant's weekly operating cycles using PCA, K-Means, and Agglomerative Clustering—delivered with an interactive Streamlit dashboard.",
+                    de: "Telemetrieanalyse der Betriebszyklen einer Kläranlage mit PCA, K-Means und hierarchischem Clustering—inklusive interaktivem Streamlit-Dashboard."
+                },
+                tags: ["Scikit-learn", "PCA", "Plotly", "Streamlit"],
+                repo: "https://github.com/maniconaji/desafio_AInwater",
+                secondaryLink: { href: "https://share.streamlit.io/maniconaji/desafio_ainwater/main/app.py", labelKey: "common.liveDemo", internal: false }
+            },
+            {
+                id: "cfd-analysis-py",
+                year: "2026",
+                categories: ["engineering"],
+                badge: { en: "CFD & OpenFOAM", de: "CFD & OpenFOAM" },
+                customHeader: {
+                    gradient: "from-slate-900 via-cyan-950 to-slate-900",
+                    metric: "OpenFOAM v2412",
+                    submetric: { en: "3D Natural Convection · 2D Turbulent Flow", de: "3D Naturkonvektion · 2D Turbulente Strömung" },
+                    chips: ["k-Epsilon", "ParaView", "Ruff / pytest"]
+                },
+                title: { en: "CFD Simulation & Python Workspace", de: "CFD-Simulation & Python-Workspace" },
+                desc: {
+                    en: "Solved OpenFOAM cases (3D buoyancy-driven convection and 2D turbulent backward-facing step) structured with Cookiecutter Data Science, Makefile workflows, and ParaView post-processing.",
+                    de: "Gelöste OpenFOAM-Fälle (3D-Naturkonvektion & 2D-turbulente Stufenströmung) in einer Cookiecutter-Data-Science-Struktur mit Makefile, Ruff und ParaView-Postprocessing."
+                },
+                tags: ["OpenFOAM", "ParaView", "Python", "CCDS"],
+                repo: "https://github.com/maniconaji/cfd-analysis-py"
+            },
+            {
+                id: "captureimages",
+                year: "2022",
+                categories: ["engineering"],
+                badge: { en: "Industrial ETL", de: "Industrielles ETL" },
+                image: "https://www.mdpi.com/sensors/sensors-22-09790/article_deploy/html/images/sensors-22-09790-g001.png",
+                imageFit: "object-contain bg-white p-3",
+                title: { en: "Multispectral Camera ETL Pipeline", de: "Multispektrale Kamera-ETL-Pipeline" },
+                desc: {
+                    en: "Automated Python + FFmpeg capture utility for laboratory copper/iron optical analyzers, standardizing image ingestion and cutting manual effort by 70%.",
+                    de: "Automatisiertes Python- & FFmpeg-Tool für optische Labor-Kupfer-/Eisenanalysatoren, das die Datenerfassung standardisiert und den manuellen Aufwand um 70 % reduziert."
+                },
+                tags: ["Python", "FFmpeg", "CLI", "Automation"],
+                repo: "https://github.com/maniconaji/captureimages"
+            },
+            {
+                id: "spike-precios",
+                year: "2022",
+                categories: ["ml"],
+                badge: { en: "Time-Series ML", de: "Zeitreihen-ML" },
+                customHeader: {
+                    gradient: "from-slate-900 via-indigo-950 to-slate-900",
+                    metric: "LSTM + RF",
+                    submetric: { en: "85 Macro Indicators · 8 Climate Regions", de: "85 Makroindikatoren · 8 Klimaregionen" },
+                    chips: ["Keras LSTM", "ppscore", "eli5"]
+                },
+                title: { en: "Commodity Price Forecasting (Spike)", de: "Rohstoffpreis-Prognose (Spike)" },
+                desc: {
+                    en: "Forecasting Chilean milk prices by merging Central Bank macroeconomic series with regional precipitation records using Keras LSTM and Random Forest pipelines.",
+                    de: "Prognose chilenischer Milchpreise durch Verknüpfung von Zentralbank-Makrodaten und regionalen Niederschlagsreihen mit Keras-LSTM und Random-Forest-Pipelines."
+                },
+                tags: ["TensorFlow", "Scikit-learn", "Time Series"],
+                repo: "https://github.com/maniconaji/desafio_spike_precios"
+            }
+        ];
+
+        const GALLERY = [
+            {
+                image: "assets/img/showcase/map_d04_austria_heat.jpg",
+                tag: "#30DayMapChallenge · Day 04",
+                title: { en: "Austria's Summer 2026 Heat in Numbers", de: "Österreichs Sommerhitze 2026 in Zahlen" },
+                desc: {
+                    en: "H3 hexagonal aggregation of hot days (Tmax ≥ 30 °C) and tropical nights (Tmin ≥ 20 °C), elevation-adjusted with Copernicus GLO-30.",
+                    de: "H3-Hexagon-Aggregation von Hitzetagen (Tmax ≥ 30 °C) und Tropennächten (Tmin ≥ 20 °C), höhenkorrigiert mit Copernicus GLO-30."
+                },
+                meta: "ERA5-Land · Copernicus DEM · Xarray · H3 · Python",
+                repo: "https://github.com/maniconaji/30daymapchallenge"
+            },
+            {
+                image: "assets/img/showcase/map_d03_eu_ets.jpg",
+                tag: "#30DayMapChallenge · Day 03",
+                title: { en: "EU ETS Emissions Trajectory (2005–2025)", de: "EU-ETS-Emissionsverlauf (2005–2025)" },
+                desc: {
+                    en: "Choropleth and indexed time series showing how verified stationary emissions changed across EU ETS countries since 2005.",
+                    de: "Choroplethenkarte und indexierte Zeitreihe zur Entwicklung verifizierter stationärer Emissionen in EU-ETS-Staaten seit 2005."
+                },
+                meta: "EEA / EUTL · Eurostat GISCO · DuckDB · GeoPandas",
+                repo: "https://github.com/maniconaji/30daymapchallenge"
+            },
+            {
+                image: "assets/img/showcase/map_d02_austria_rail.jpg",
+                tag: "#30DayMapChallenge · Day 02",
+                title: { en: "Rails & Electricity: Austria's Rail Network", de: "Schiene & Strom: Österreichs Bahnnetz" },
+                desc: {
+                    en: "Electrified vs. non-electrified track kilometers across Austria with inset maps for all nine federal state capitals.",
+                    de: "Elektrifizierte vs. nicht-elektrifizierte Streckenkilometer in Österreich mit Detailkarten aller neun Landeshauptstädte."
+                },
+                meta: "OpenStreetMap · GeoPandas · OSMnx · Shapely",
+                repo: "https://github.com/maniconaji/30daymapchallenge"
+            },
+            {
+                image: "assets/img/showcase/map_d05_costanera_viewshed.jpg",
+                tag: "#30DayMapChallenge · Day 05",
+                title: { en: "Costanera Center 5 km Viewshed (Santiago)", de: "Costanera Center 5-km-Viewshed (Santiago)" },
+                desc: {
+                    en: "Visibility analysis around Gran Torre Santiago combining Copernicus DEM GLO-30, OpenStreetMap, and Overture Maps building footprints.",
+                    de: "Sichtbarkeitsanalyse rund um den Gran Torre Santiago mit Copernicus DEM GLO-30, OpenStreetMap und Overture-Gebäudedaten."
+                },
+                meta: "Copernicus GLO-30 · Overture Maps · QGIS · Python",
+                repo: "https://github.com/maniconaji/30daymapchallenge"
+            },
+            {
+                image: "assets/img/showcase/map_d06_vintage_germany.jpg",
+                tag: "#30DayMapChallenge · Day 06",
+                title: { en: "Vintage Relief Map of Germany", de: "Vintage-Reliefkarte von Deutschland" },
+                desc: {
+                    en: "Topographic and bathymetric relief map of Germany in ETRS89-extended / LCC Europe (EPSG:3034).",
+                    de: "Topografische und bathymetrische Reliefkarte Deutschlands in ETRS89-extended / LCC Europe (EPSG:3034)."
+                },
+                meta: "Copernicus GLO-90 · NOAA ETOPO 2022 · QGIS · Rasterio",
+                repo: "https://github.com/maniconaji/30daymapchallenge"
+            },
+            {
+                image: "assets/img/showcase/map_d01_recycling_austria.jpg",
+                tag: "#30DayMapChallenge · Day 01",
+                title: { en: "Recycling Points in Austria & Vienna", de: "Recycling-Standorte in Österreich & Wien" },
+                desc: {
+                    en: "Spatial distribution of OpenStreetMap recycling amenities across Austria with a zoomed inset for Vienna.",
+                    de: "Räumliche Verteilung von OpenStreetMap-Recyclingpunkten in Österreich mit Detailausschnitt für Wien."
+                },
+                meta: "OpenStreetMap (Geofabrik) · GeoPandas · Matplotlib",
+                repo: "https://github.com/maniconaji/30daymapchallenge"
+            }
+        ];
+
+        let currentLang = localStorage.getItem("portfolio_lang") || "en";
+        let currentFilter = "all";
+        let currentLightboxIndex = 0;
+
+        const externalIcon = `<svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`;
+
+        function t(key) {
+            return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+        }
+
+        function applyTranslations() {
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (TRANSLATIONS[currentLang][key]) {
+                    el.innerHTML = TRANSLATIONS[currentLang][key];
+                }
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                const isActive = btn.getAttribute("data-lang") === currentLang;
+                btn.classList.toggle("active", isActive);
+                btn.classList.toggle("text-slate-600", !isActive);
+            });
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById("projects-grid");
+            const filtered = currentFilter === "all"
+                ? PROJECTS
+                : PROJECTS.filter(p => p.categories.includes(currentFilter));
+
+            grid.innerHTML = filtered.map(p => {
+                const headerHtml = p.image
+                    ? `<div class="h-48 bg-slate-900 overflow-hidden relative">
+                            <img src="${p.image}" alt="${p.title[currentLang]}" loading="lazy" class="w-full h-full ${p.imageFit} group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute top-3 right-3">
+                                <span class="text-[10px] font-bold mono bg-slate-900/80 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">${p.year}</span>
+                            </div>
+                            <div class="absolute bottom-3 left-3">
+                                <span class="text-[10px] uppercase font-extrabold tracking-wider bg-blue-600 text-white px-2.5 py-1 rounded-md shadow">${p.badge[currentLang]}</span>
+                            </div>
+                       </div>`
+                    : `<div class="h-48 bg-gradient-to-br ${p.customHeader.gradient} p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] uppercase font-extrabold tracking-wider bg-blue-500/20 text-blue-200 border border-blue-400/30 px-2.5 py-1 rounded-md">${p.badge[currentLang]}</span>
+                                <span class="text-[10px] font-bold mono bg-white/10 text-slate-200 px-2 py-0.5 rounded-full">${p.year}</span>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-white tracking-tight mono">${p.customHeader.metric}</div>
+                                <div class="text-xs text-slate-300 mt-0.5">${p.customHeader.submetric[currentLang]}</div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.customHeader.chips.map(c => `<span class="text-[10px] mono px-2 py-0.5 rounded bg-white/10 text-slate-200">${c}</span>`).join("")}
+                            </div>
+                       </div>`;
+
+                const secondaryHtml = p.secondaryLink
+                    ? `<a href="${p.secondaryLink.href}" ${p.secondaryLink.internal ? "" : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center text-blue-600 hover:text-blue-700 text-xs font-bold transition-colors">
+                            ${t(p.secondaryLink.labelKey)}${p.secondaryLink.internal ? "" : externalIcon}
+                       </a>`
+                    : "";
+
+                return `
+                    <article class="project-card bg-white border border-slate-200/80 rounded-3xl overflow-hidden flex flex-col group shadow-sm">
+                        ${headerHtml}
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold mb-2.5 text-slate-900 group-hover:text-blue-600 transition-colors">${p.title[currentLang]}</h3>
+                            <p class="text-slate-500 text-xs mb-5 leading-relaxed">${p.desc[currentLang]}</p>
+                            <ul class="flex flex-wrap gap-1.5 mb-6 mt-auto text-[10px] font-bold uppercase mono">
+                                ${p.tags.map(tag => `<li class="skill-tag px-2.5 py-0.5 rounded-full">${tag}</li>`).join("")}
+                            </ul>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                                <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-slate-900 hover:text-blue-600 text-xs font-bold transition-colors">
+                                    ${t("common.viewRepo")}${externalIcon}
+                                </a>
+                                ${secondaryHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            grid.innerHTML = GALLERY.map((item, idx) => `
+                <button type="button" data-gallery-idx="${idx}" class="gallery-card text-left bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden group focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="aspect-[4/3] bg-slate-900 overflow-hidden relative">
+                        <img src="${item.image}" alt="${item.title[currentLang]}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                                ${currentLang === "de" ? "Vergrößern" : "Inspect"}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-blue-600 mono">${currentLang === "de" ? item.tag.replace("Day ", "Tag ") : item.tag}</div>
+                        <h3 class="text-sm font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">${item.title[currentLang]}</h3>
+                        <p class="text-[11px] text-slate-500 mono mt-1.5 truncate">${item.meta}</p>
+                    </div>
+                </button>
+            `).join("");
+
+            grid.querySelectorAll("[data-gallery-idx]").forEach(btn => {
+                btn.addEventListener("click", () => openLightbox(Number(btn.getAttribute("data-gallery-idx"))));
+            });
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = (index + GALLERY.length) % GALLERY.length;
+            const item = GALLERY[currentLightboxIndex];
+            document.getElementById("lightbox-img").src = item.image;
+            document.getElementById("lightbox-img").alt = item.title[currentLang];
+            document.getElementById("lightbox-tag").textContent = currentLang === "de" ? item.tag.replace("Day ", "Tag ") : item.tag;
+            document.getElementById("lightbox-title").textContent = item.title[currentLang];
+            document.getElementById("lightbox-desc").textContent = item.desc[currentLang];
+            document.getElementById("lightbox-meta").textContent = item.meta;
+            document.getElementById("lightbox-link").href = item.repo;
+            document.getElementById("lightbox").classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // Language switchers
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentLang = btn.getAttribute("data-lang");
+                localStorage.setItem("portfolio_lang", currentLang);
+                applyTranslations();
+                renderProjects();
+                renderGallery();
+                if (!document.getElementById("lightbox").classList.contains("hidden")) {
+                    openLightbox(currentLightboxIndex);
                 }
             });
         });
+
+        // Project filter buttons
+        document.querySelectorAll("#project-filters .filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentFilter = btn.getAttribute("data-filter");
+                document.querySelectorAll("#project-filters .filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderProjects();
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconOpen = document.getElementById("menu-icon-open");
+        const iconClose = document.getElementById("menu-icon-close");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+            iconOpen.classList.toggle("hidden", !isHidden);
+            iconClose.classList.toggle("hidden", isHidden);
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+                iconOpen.classList.remove("hidden");
+                iconClose.classList.add("hidden");
+            });
+        });
+
+        // Lightbox controls
+        document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+        document.getElementById("lightbox-prev").addEventListener("click", () => openLightbox(currentLightboxIndex - 1));
+        document.getElementById("lightbox-next").addEventListener("click", () => openLightbox(currentLightboxIndex + 1));
+        document.getElementById("lightbox").addEventListener("click", e => {
+            if (e.target.id === "lightbox") closeLightbox();
+        });
+        document.addEventListener("keydown", e => {
+            const lb = document.getElementById("lightbox");
+            if (lb.classList.contains("hidden")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") openLightbox(currentLightboxIndex - 1);
+            if (e.key === "ArrowRight") openLightbox(currentLightboxIndex + 1);
+        });
+
+        // Initial render
+        applyTranslations();
+        renderProjects();
+        renderGallery();
     </script>
 </body>
 </html>
