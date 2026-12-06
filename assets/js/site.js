@@ -219,7 +219,7 @@ const PROJECTS = [
         },
         tags: ["SWAN", "Xarray", "Zarr", "Cartopy", "GEBCO"],
         repo: "https://github.com/maniconaji/thesis_utfsm",
-        secondaryLink: { href: "https://repositorio.usm.cl/bitstream/handle/11673/52828/m18727299-8.pdf", labelKey: "common.readThesis", internal: false }
+        secondaryLink: { href: "https://github.com/maniconaji/thesis_utfsm/blob/main/docs/m18727299-8.pdf", labelKey: "common.readThesis", internal: false }
     },
     {
         id: "30daychartchallenge",
