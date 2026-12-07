@@ -3,40 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Manuel Huerta — Environmental Data Scientist</title>
+    <title>Projects | Manuel Huerta</title>
     <meta name="description" content="Applied Geospatial ML, Earth Observation, Wave Energy Modeling, CFD, and Python ETL projects by Manuel Huerta.">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154360'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23008F4C' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Space Grotesk,Inter,Arial,sans-serif' font-weight='700' font-size='26'%3EMH%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23154360'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='700' font-size='32'%3EM%3C/text%3E%3C/svg%3E">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-page="projects" class="antialiased selection:bg-[#2471A3]/20 selection:text-[#154360]">
 
     <div id="site-nav"></div>
 
-    <!-- Page Header -->
-    <header class="pt-28 pb-12 px-4 hero-bg border-b border-soft">
-        <div class="max-w-6xl mx-auto">
-            <a href="index.html" data-i18n="common.backHome" class="inline-block text-xs font-bold mono mb-5 hover:underline" style="color: var(--brand-blue);">← Back to Home</a>
-            <div class="max-w-3xl">
-                <span data-i18n="projects.eyebrow" class="block text-xs font-bold uppercase tracking-widest mono" style="color: var(--brand-green);">Open-Source &amp; Applied Work</span>
-                <h1 data-i18n="projects.title" class="text-4xl md:text-5xl font-bold text-main mt-2 mb-4">Featured Projects</h1>
-                <p data-i18n="projects.subtitle" class="text-muted text-base md:text-lg leading-relaxed">
-                    End-to-end geospatial pipelines, machine learning benchmarks, physical simulations, and automated workflows (2022–2026). Click any project image to inspect it full-screen.
-                </p>
-            </div>
+    <header class="pt-28 pb-12 px-5 sm:px-8 surface-subtle border-b border-soft">
+        <div class="max-w-5xl mx-auto">
+            <a href="index.html" data-i18n="common.backHome" class="inline-block text-xs font-medium accent-blue hover:underline mb-4">Back to home</a>
+            <h1 data-i18n="projects.title" class="text-4xl sm:text-5xl font-semibold text-main mb-3">Projects</h1>
+            <p data-i18n="projects.subtitle" class="text-muted text-base max-w-[65ch] leading-relaxed">
+                Applied geospatial pipelines, machine learning benchmarks, physical simulations, and automated ETL workflows (2022–2026). Select any figure to inspect it at full scale.
+            </p>
         </div>
     </header>
 
-    <!-- Projects Content -->
-    <main class="py-16 px-4 surface-subtle">
-        <div class="max-w-6xl mx-auto">
-            <div id="project-filters" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Project categories"></div>
-            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <main class="py-14 px-5 sm:px-8 surface-page">
+        <div class="max-w-5xl mx-auto">
+            <div id="project-filters" class="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Project categories"></div>
+            <div id="projects-grid" class="grid md:grid-cols-2 gap-7"></div>
         </div>
     </main>
 
