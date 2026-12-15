@@ -1,61 +1,136 @@
 const TRANSLATIONS = {
     en: {
         "nav.home": "Home",
+        "nav.experience": "Experience",
         "nav.projects": "Projects",
         "nav.gallery": "Map Gallery",
         "nav.skills": "Tech Stack",
         "nav.contact": "Contact",
-        "hero.role": "Environmental Data Scientist, Environmental Engineer",
-        "hero.subtitle": "Environmental Data Scientist based in Vienna, Austria (M.Sc. Candidate in Energy &amp; Environmental Management). I build end-to-end environmental data science, geospatial ML, and Earth Observation pipelines in Python—turning climate, satellite, and sensor data into actionable decisions.",
+
+        "hero.role": "Environmental Data Analyst",
+        "hero.headline": "Python, SQL, Power BI, Automated ETL &amp; Machine Learning · ESG Reporting (CSRD/ESRS) &amp; Energy Systems",
+        "hero.subtitle": "Environmental Data Analyst based in Vienna with an engineering background and a part-time M.Sc. in Energy and Environmental Management at Hochschule Burgenland. Full work authorization in Austria, working at the intersection of Python data analytics, BI reporting, and European sustainability and energy systems—with geospatial analytics as a technical differentiator.",
         "hero.ctaProjects": "View projects",
-        "hero.ctaGallery": "Open map gallery",
+        "hero.ctaExperience": "Experience & education",
+        "hero.ctaGallery": "Map gallery",
+
+        "about.heading": "About",
+        "about.p1Title": "Automated ETL & Data Engineering",
+        "about.p1Text": "Built automated ETL pipelines for an image-based industrial measurement system at CCTVAL, cutting processing time by 70% and tripling data volume capacity (+200%). Co-led four interdisciplinary digitalization projects with IT teams and external stakeholders.",
+        "about.p2Title": "Analytics, BI & Machine Learning",
+        "about.p2Text": "Built interactive Python dashboards for mining waste reporting, applied neural networks and Design of Experiments (DoE) to reduce spectral interference in sensor data, and hold Microsoft Power BI Data Analyst and ECMWF Machine Learning for Earth Systems Modelling certifications.",
+        "about.p3Title": "ESG Reporting & Energy Systems",
+        "about.p3Text": "Focus in my M.Sc. and continuing education on EU sustainability reporting standards (CSRD, ESRS E1–E5/S1, EU Taxonomy, CSDDD, double materiality, KPIs), environmental economics, and renewable energy systems.",
+        "about.p4Title": "Geospatial & Environmental Modeling",
+        "about.p4Text": "Processed 10 years of NOAA/GEBCO oceanographic datasets (GRIB2) in Python to model coastal wave energy potential (SWAN; thesis grade 100/100), modeled air quality dispersion (WRF, CALPUFF), and build open-source spatial analyses of Austria and the EU.",
+        "about.meta": "Languages: Spanish (native), English (C1, EF SET), German (ÖSD B2 certified; C1 intensive course completed), Portuguese (limited working proficiency) · Full work authorization in Austria.",
+
+        "exp.heading": "Experience",
+        "exp.e1Period": "Feb 2025 – Present",
+        "exp.e1Title": "Environmental Data Analyst – Independent Projects & ESG Analytics",
+        "exp.e1Org": "Independent Projects & Professional Development · Vienna, Austria",
+        "exp.e1b1": "Built reproducible Python (GeoPandas, Xarray, Scikit-learn) and QGIS workflows analyzing Austrian and European climate, energy, and spatial datasets (EU ETS emissions, summer heat clusters, rail networks, OSM infrastructure).",
+        "exp.e1b2": "Completed structured training in EU sustainability reporting standards (CSRD, ESRS, EU Taxonomy, value chain reporting, CSDDD) aligned with M.Sc. coursework in KPI development and risk assessment.",
+        "exp.e1b3": "Strengthened SQL/PostgreSQL, Power BI (Microsoft Power BI Data Analyst certified), MLOps, and Machine Learning for Earth Systems Modelling (ECMWF); earned ÖSD B2 German (plus C1 intensive course) and EF SET C1 English.",
+
+        "exp.e2Period": "Sep 2022 – Dec 2024",
+        "exp.e2Title": "Relocation & Intercultural Integration",
+        "exp.e2Org": "Vienna, Austria",
+        "exp.e2Desc": "Relocation to Vienna, Austria, combining intensive German language acquisition (A1 to B2.1) with intercultural customer service in a dynamic international environment.",
+
+        "exp.e3Period": "Dec 2021 – Jun 2022",
+        "exp.e3Title": "Project Engineer – Data Analytics & Digitalization",
+        "exp.e3Org": "Centro Científico Tecnológico de Valparaíso (CCTVAL) · Valparaíso, Chile",
+        "exp.e3b1": "Co-led four interdisciplinary industrial digitalization projects using agile practices, aligning technical requirements with IT teams and external stakeholders under strict budget control.",
+        "exp.e3b2": "Built automated ETL pipelines for an image-based measurement system, cutting processing time by 70% and tripling data volume capacity (+200%).",
+        "exp.e3b3": "Developed an interactive Python dashboard for integrated mining waste management and applied neural networks and Design of Experiments (DoE) to reduce spectral interference in sensor data.",
+
+        "exp.e4Period": "Dec 2020 – Nov 2021",
+        "exp.e4Title": "Post-Graduation Professional Development",
+        "exp.e4Org": "San Fernando, Chile",
+        "exp.e4Desc": "Structured post-graduation transition from environmental engineering into applied data analytics, machine learning, and GIS prior to joining CCTVAL (Python, scikit-learn, R, GEE, QGIS, SEIA regulations, GitHub projects, British Council UP B2).",
+
+        "exp.e5Period": "Aug 2014 – Dec 2018",
+        "exp.e5Title": "Teaching Assistant – Quantitative Methods & Environmental Engineering",
+        "exp.e5Org": "Universidad Técnica Federico Santa María (UTFSM) · Valparaíso, Chile",
+        "exp.e5Desc": "Instructed and mentored undergraduate cohorts of up to 50 students: taught Statistics & Design of Experiments (DoE) for three semesters, advised Environmental Management & LCA projects, and coordinated tutoring in Heat & Mass Transfer, Gas Treatment, Process Chemistry, and Engineering Mathematics.",
+
+        "exp.internshipsTitle": "Earlier Internships",
+        "exp.i1Period": "Jan – Feb 2018",
+        "exp.i1Title": "Environmental Data Analytics & Geospatial Modeling Intern · DFM Consultores Ambientales (Santiago, Chile)",
+        "exp.i1Desc": "WRF & CALPUFF air quality dispersion modeling for EIA, QGIS spatial datasets, MATLAB time-series analysis, and statistical validation against SINCA monitoring data.",
+        "exp.i2Period": "Dec 2016 – Feb 2017",
+        "exp.i2Title": "Process Quality, KPI Monitoring & Data Validation Intern · Nestlé (San Fernando, Chile)",
+        "exp.i2Desc": "SHE KPI monitoring and quantitative reporting, HACCP data validation protocols, and continuous improvement (CI) in Baby Food & Maggi production.",
+
+        "edu.heading": "Education",
+        "edu.ed1Period": "Sep 2026 – Present",
+        "edu.ed1Degree": "Master of Science (M.Sc.), Energy and Environmental Management",
+        "edu.ed1Inst": "Hochschule Burgenland · Austria (Part-time)",
+        "edu.ed1Desc": "Sustainability Implementation (CSRD, ESRS E1–E5/S1, EU Taxonomy, CSDDD, double materiality, KPIs, EMS), Environmental Economics & Sustainable Logistics, Renewable Energy Systems, and Energy & Drive Engineering.",
+
+        "edu.ed2Period": "Mar 2013 – Nov 2020",
+        "edu.ed2Degree": "Environmental Engineering (M.Sc. & B.Sc. equivalent)",
+        "edu.ed2Inst": "Universidad Técnica Federico Santa María (UTFSM) · Valparaíso, Chile",
+        "edu.ed2Desc": "Focus on environmental modeling, statistical data analysis & DoE, operations research, programming, GIS & remote sensing, and LCA. Thesis on coastal wave energy potential modeling (SWAN + 10-year NOAA/GEBCO GRIB2 in Python): Grade 100/100, Highest Distinction. Scholarships: AEXA (2015), Santander (2018).",
+
+        "edu.ed3Period": "Jan 2019 – Jun 2019",
+        "edu.ed3Degree": "ERASMUS+ Exchange Program (Integrated Master's Program)",
+        "edu.ed3Inst": "Universidade de Coimbra · Coimbra, Portugal",
+        "edu.ed3Desc": "Environmental Impact Assessment (EIA) under EU law, environmental indicators, statistical data analysis, and global climate risk assessment.",
+
         "home.featuredHeading": "Selected work",
         "home.allProjects": "All 9 projects",
-        "home.featuredTitle": "#30DayMapChallenge 2026",
-        "home.featuredDesc": "Reproducible cartography and spatial pipelines across Austria, Germany, the European Union, and Santiago—combining ERA5-Land climate reanalysis, Copernicus DEM, DuckDB, H3 spatial indexing, and QGIS.",
+        "home.featuredTitle": "Austria & EU Climate, Emissions & Spatial Analytics",
+        "home.featuredDesc": "Reproducible Python and QGIS workflows analyzing European and Austrian climate, energy, and spatial datasets—combining EU ETS emissions, ERA5-Land heat clusters, rail electrification, and OpenStreetMap infrastructure.",
         "home.featuredBullet1": "Summer 2026 heat exposure in Austria aggregated to H3 resolution 6 with elevation adjustment",
         "home.featuredBullet2": "20-year EU ETS emissions trajectory (2005–2025) queried with DuckDB and mapped over Eurostat GISCO",
-        "home.featuredBullet3": "5 km visibility analysis around Gran Torre Santiago fusing Copernicus GLO-30 and Overture Maps",
+        "home.featuredBullet3": "National rail electrification and OSM recycling infrastructure across Austria and Vienna",
         "home.exploreHeading": "Browse by section",
         "home.sec1Title": "Projects",
         "home.sec1Count": "9 repositories",
-        "home.sec1Desc": "Remote sensing ML, coastal wave energy modeling (UTFSM thesis), CFD in OpenFOAM, and automated Python ETL.",
+        "home.sec1Desc": "Climate & emissions analytics, data visualization, Urban Heat Island ML, coastal wave energy thesis, and automated Python ETL.",
         "home.sec2Title": "Map & data gallery",
         "home.sec2Count": "18 plates",
-        "home.sec2Desc": "Full-resolution cartographic plates with data sources, projections, and interactive lightbox inspection.",
+        "home.sec2Desc": "Curated cartographic and statistical figures with data sources, filters by collection, and full-resolution lightbox inspection.",
         "home.sec3Title": "Technical stack",
         "home.sec3Count": "4 domains",
-        "home.sec3Desc": "Geospatial & Remote Sensing, Data Science & BI, Physical Modeling, and Reproducible Workflows.",
+        "home.sec3Desc": "Data Analytics & ML, BI & Data Engineering, ESG Reporting & Energy Systems, and Geospatial & Environmental Modeling.",
+
         "projects.title": "Projects",
-        "projects.subtitle": "Applied geospatial pipelines, machine learning benchmarks, physical simulations, and automated ETL workflows (2021–2026). Select any figure to inspect it at full scale.",
+        "projects.subtitle": "Applied data analytics, visualization, machine learning benchmarks, physical simulations, and automated ETL workflows (2021–2026). Select any figure to inspect it at full scale.",
         "filters.all": "All",
-        "filters.geospatial": "Geospatial & Climate",
+        "filters.geospatial": "Climate & Spatial",
         "filters.ml": "Machine Learning",
         "filters.dataviz": "Data Visualization",
-        "filters.engineering": "Modeling & ETL",
+        "filters.engineering": "ETL & Modeling",
+
         "gallery.title": "Map & data visualization gallery",
-        "gallery.subtitle": "Original cartography and climate reanalysis maps produced with Python, QGIS, and Copernicus datasets. Select any plate to inspect it at full resolution.",
+        "gallery.subtitle": "Original cartography, climate reanalysis maps, and statistical visualizations produced with Python, QGIS, R, and Copernicus datasets. Select any plate to inspect it at full resolution.",
         "gfilters.featured": "Highlights",
         "gfilters.map2026": "#30DayMapChallenge 2026",
         "gfilters.map2021": "#30DayMapChallenge 2021",
         "gfilters.chart2026": "#30DayChartChallenge 2026",
         "gfilters.thesis": "Thesis",
+
         "skills.title": "Technical stack",
-        "skills.subtitle": "Tools and frameworks actively used across my geospatial, machine learning, and environmental modeling repositories.",
-        "skills.d1Title": "Geospatial & Remote Sensing",
-        "skills.d1Desc": "Raster and vector processing, spectral indices, spatial SQL, viewshed analysis, and hexagonal indexing.",
-        "skills.d2Title": "Data Science, ML & Visualization",
-        "skills.d2Desc": "Columnar analytics, regression, time-series forecasting, clustering, and interactive BI dashboards.",
-        "skills.d3Title": "Environmental & Physical Modeling",
-        "skills.d3Desc": "Coastal wave propagation, computational fluid dynamics, atmospheric dispersion, and ESG/CSRD analytics.",
-        "skills.d4Title": "Software Workflows & Reproducibility",
-        "skills.d4Desc": "Version control, reproducible environments, automated linting and testing, containerization, and ETL.",
+        "skills.subtitle": "Core stack across Python data analytics, SQL, Power BI, automated ETL, ESG/CSRD reporting, and geospatial & environmental modeling.",
+        "skills.d1Title": "Data Analytics, ML & Programming",
+        "skills.d1Desc": "Statistical analysis, exploratory workflows, regression, time-series forecasting, clustering, and deep learning.",
+        "skills.d2Title": "BI, Databases & Data Engineering",
+        "skills.d2Desc": "Interactive dashboards, automated ETL pipelines, relational databases, version control, and reproducible environments.",
+        "skills.d3Title": "ESG Reporting & Energy Systems",
+        "skills.d3Desc": "EU sustainability reporting standards, KPI design, double materiality, environmental economics, and renewable energy systems.",
+        "skills.d4Title": "Geospatial Analytics & Environmental Modeling",
+        "skills.d4Desc": "Technical differentiator: raster/vector processing, satellite Earth Observation, wave modeling, atmospheric dispersion, and CFD.",
+
         "contact.title": "Get in touch",
-        "contact.subtitle": "Open to Environmental Data Science, Geospatial Analytics, and ESG Data roles in Vienna, Austria, or remote across Europe.",
+        "contact.subtitle": "Open to Environmental Data Analyst, ESG Data Analyst, BI/Data Analytics, and Energy/Climate Data roles in Vienna, the DACH region, or remote across Europe.",
         "contact.emailBtn": "Send email",
         "contact.linkedinBtn": "LinkedIn",
-        "contact.copyright": "© 2026 Manuel Huerta",
+        "contact.copyright": "© 2026 Manuel Huerta Quian",
         "contact.location": "Vienna, Austria",
+
         "common.viewRepo": "Repository",
         "common.liveDemo": "Live demo",
         "common.readThesis": "Thesis PDF",
@@ -66,61 +141,136 @@ const TRANSLATIONS = {
     },
     de: {
         "nav.home": "Start",
+        "nav.experience": "Erfahrung",
         "nav.projects": "Projekte",
         "nav.gallery": "Kartengalerie",
         "nav.skills": "Tech-Stack",
         "nav.contact": "Kontakt",
-        "hero.role": "Environmental Data Scientist, Umweltverfahrenstechnik",
-        "hero.subtitle": "Environmental Data Scientist mit Sitz in Wien, Österreich (M.Sc. Energie- und Umweltmanagement). Ich entwickle End-to-End-Pipelines für Environmental Data Science, Geospatial ML und Erdbeobachtung in Python—von Klima-, Satelliten- und Sensordaten bis zu belastbaren Entscheidungen.",
+
+        "hero.role": "Environmental Data Analyst",
+        "hero.headline": "Python, SQL, Power BI, ETL &amp; Machine Learning · ESG-Reporting (CSRD/ESRS), Nachhaltigkeit &amp; Energiewirtschaft",
+        "hero.subtitle": "Als Environmental Data Analyst mit Standort Wien verbinde ich mein Studium der Umweltverfahrenstechnik mit angewandter Datenanalyse, BI-Reporting sowie Energie- und Nachhaltigkeitsthemen. Berufsbegleitender M.Sc. Energie- und Umweltmanagement an der Hochschule Burgenland, freier Zugang zum österreichischen Arbeitsmarkt—mit Geodatenanalyse als technischer Zusatzkompetenz.",
         "hero.ctaProjects": "Projekte ansehen",
-        "hero.ctaGallery": "Kartengalerie öffnen",
+        "hero.ctaExperience": "Erfahrung & Ausbildung",
+        "hero.ctaGallery": "Kartengalerie",
+
+        "about.heading": "Profil",
+        "about.p1Title": "Automatisierte ETL-Prozesse & Data Engineering",
+        "about.p1Text": "Entwicklung automatisierter ETL-Pipelines für ein bildbasiertes industrielles Messsystem am CCTVAL (70 % Zeitersparnis, Verdreifachung des Datenvolumens / +200 %). Agile Leitung von vier interdisziplinären Digitalisierungsprojekten mit IT-Teams und externen Stakeholdern.",
+        "about.p2Title": "Datenanalyse, BI & Machine Learning",
+        "about.p2Text": "Entwicklung interaktiver Python-Dashboards für Bergbauabfälle, Einsatz neuronaler Netze und statistischer Versuchsplanung (DoE) zur Verbesserung der Sensorgenauigkeit sowie Zertifizierungen als Microsoft Power BI Data Analyst und im Bereich Machine Learning for Earth Systems Modelling (ECMWF).",
+        "about.p3Title": "ESG-Reporting & Energiesysteme",
+        "about.p3Text": "Schwerpunkt im Masterstudium und in Weiterbildungen auf europäischer Nachhaltigkeitsberichterstattung (CSRD, ESRS E1–E5/S1, EU-Taxonomie, CSDDD, doppelte Wesentlichkeit, KPIs), Umweltökonomie sowie regenerativen Energiesystemen.",
+        "about.p4Title": "Geodatenanalyse & Umweltmodellierung",
+        "about.p4Text": "Verarbeitung 10-jähriger NOAA/GEBCO-Datensätze (GRIB2) in Python für numerische Wellenenergiemodelle (SWAN; Abschlussarbeit 100/100), Luftqualitätsmodellierung (WRF, CALPUFF) sowie Open-Source-Analysen für Österreich und die EU.",
+        "about.meta": "Sprachen: Spanisch (Muttersprache), Deutsch (ÖSD B2 zertifiziert; C1-Intensivkurs absolviert), Englisch (C1, EF SET), Portugiesisch (Grundkenntnisse) · Freier Zugang zum österreichischen Arbeitsmarkt.",
+
+        "exp.heading": "Berufserfahrung",
+        "exp.e1Period": "Feb 2025 – heute",
+        "exp.e1Title": "Environmental Data Analyst – Open-Source-Projekte & ESG-Datenanalyse",
+        "exp.e1Org": "Independent Projects & Professional Development · Wien, Österreich",
+        "exp.e1b1": "Entwicklung reproduzierbarer Open-Source-Workflows in Python (GeoPandas, Xarray, Scikit-learn) und QGIS für Klima-, Energie- und Umweltdaten in Österreich und der EU (EU-ETS-Emissionen, Hitzetage-Cluster, Bahnnetz, OSM-Infrastruktur).",
+        "exp.e1b2": "Spezialisierte Weiterbildung in Nachhaltigkeitsberichterstattung (CSRD, ESRS, EU-Taxonomie, Wertschöpfungskette, CSDDD) in direkter Verbindung zum Masterstudium (KPI-Entwicklung, Risikoanalysen).",
+        "exp.e1b3": "Vertiefung in SQL/PostgreSQL, Power BI (Microsoft Power BI Data Analyst zertifiziert), MLOps und Machine Learning for Earth Systems Modelling (ECMWF); ÖSD B2 Deutsch (inkl. C1-Intensivkurs) und EF SET C1 Englisch.",
+
+        "exp.e2Period": "Sep 2022 – Dez 2024",
+        "exp.e2Title": "Umzug & Interkulturelle Integration",
+        "exp.e2Org": "Wien, Österreich",
+        "exp.e2Desc": "Umzug nach Wien, Österreich, mit intensivem Deutsch-Spracherwerb (A1 bis B2.1) und interkultureller Kundenbetreuung im operativen Serviceumfeld.",
+
+        "exp.e3Period": "Dez 2021 – Jun 2022",
+        "exp.e3Title": "Projektingenieur – Datenanalyse & Digitalisierung",
+        "exp.e3Org": "Centro Científico Tecnológico de Valparaíso (CCTVAL) · Valparaíso, Chile",
+        "exp.e3b1": "Agile Projektsteuerung von vier interdisziplinären Digitalisierungsprojekten im Industriesektor inkl. Anforderungsabstimmung mit IT-Teams und externen Stakeholdern sowie Budgetkontrolle.",
+        "exp.e3b2": "Entwicklung automatisierter ETL-Pipelines für ein bildbasiertes Messsystem mit 70 % Zeitersparnis und Verdreifachung des Datenvolumens (+200 %).",
+        "exp.e3b3": "Entwicklung eines interaktiven Python-Dashboards für das Management von Bergbauabfällen sowie Anwendung neuronaler Netze und statistischer Versuchsplanung (DoE) zur Verbesserung der Prognosegenauigkeit.",
+
+        "exp.e4Period": "Dez 2020 – Nov 2021",
+        "exp.e4Title": "Fachliche Weiterbildung nach dem Studium",
+        "exp.e4Org": "San Fernando, Chile",
+        "exp.e4Desc": "Gezielte Übergangsphase nach dem Abschluss in Umweltverfahrenstechnik zur Spezialisierung auf angewandte Datenanalyse, Machine Learning und GIS vor dem Einstieg am CCTVAL (Python, scikit-learn, R, GEE, QGIS, GitHub, British Council UP B2).",
+
+        "exp.e5Period": "Aug 2014 – Dez 2018",
+        "exp.e5Title": "Wissenschaftliche Lehrassistenz – Quantitative Methoden & Umwelttechnik",
+        "exp.e5Org": "Universidad Técnica Federico Santa María (UTFSM) · Valparaíso, Chile",
+        "exp.e5Desc": "Fachliche Betreuung von Studierendengruppen mit bis zu 50 Studierenden: drei Semester Unterricht in Statistik & Versuchsplanung (DoE), Betreuung von Umweltmanagement- & LCA-Projekten sowie Leitung des Tutorenteams in Wärme- & Stoffübertragung, Gasreinigung, Prozesschemie und Mathematiklaboren.",
+
+        "exp.internshipsTitle": "Praktika",
+        "exp.i1Period": "Jan – Feb 2018",
+        "exp.i1Title": "Praktikant – Environmental Data Analytics & Geodatenmodellierung · DFM Consultores Ambientales (Santiago, Chile)",
+        "exp.i1Desc": "WRF/CALPUFF-Ausbreitungsmodellierung für UVP, QGIS-Geodaten, MATLAB-Zeitreihenanalysen und statistische Validierung anhand von SINCA-Messdaten.",
+        "exp.i2Period": "Dez 2016 – Feb 2017",
+        "exp.i2Title": "Praktikant – Prozessqualität, KPI-Monitoring & Datenvalidierung · Nestlé (San Fernando, Chile)",
+        "exp.i2Desc": "SHE-KPI-Monitoring für das Berichtswesen, HACCP-Datenvalidierung und KVP in der industriellen Lebensmittelproduktion (Babynahrung & Maggi).",
+
+        "edu.heading": "Ausbildung",
+        "edu.ed1Period": "Sep 2026 – heute",
+        "edu.ed1Degree": "Master of Science (M.Sc.), Energie- und Umweltmanagement",
+        "edu.ed1Inst": "Hochschule Burgenland · Österreich (berufsbegleitend)",
+        "edu.ed1Desc": "Sustainability Implementation (CSRD, ESRS E1–E5/S1, EU-Taxonomie, CSDDD, doppelte Wesentlichkeit, KPIs, UMS), Umweltökonomie & nachhaltige Logistik, Regenerative Energiesysteme sowie Energie- und Antriebstechnik.",
+
+        "edu.ed2Period": "Mär 2013 – Nov 2020",
+        "edu.ed2Degree": "Umweltverfahrenstechnik (M.Sc.- & B.Sc.-Äquivalent)",
+        "edu.ed2Inst": "Universidad Técnica Federico Santa María (UTFSM) · Valparaíso, Chile",
+        "edu.ed2Desc": "Schwerpunkte: Umweltmodellierung, statistische Datenanalyse & DoE, Operations Research & Optimierung, Programmierung, GIS & Fernerkundung, Ökobilanzierung (LCA). Abschlussarbeit zur Modellierung des Wellenenergiepotenzials (SWAN + 10 Jahre NOAA/GEBCO GRIB2 in Python): Note 100/100, mit Auszeichnung. Stipendien: AEXA (2015), Santander (2018).",
+
+        "edu.ed3Period": "Jan 2019 – Jun 2019",
+        "edu.ed3Degree": "ERASMUS-Auslandssemester",
+        "edu.ed3Inst": "Universidade de Coimbra · Coimbra, Portugal",
+        "edu.ed3Desc": "Umweltverträglichkeitsprüfung (UVP) nach EU-Recht, Umweltindikatoren, statistische Datenauswertung und Analyse globaler Klimarisiken.",
+
         "home.featuredHeading": "Ausgewählte Arbeit",
         "home.allProjects": "Alle 9 Projekte",
-        "home.featuredTitle": "#30DayMapChallenge 2026",
-        "home.featuredDesc": "Reproduzierbare Kartografie und Geodatenpipelines für Österreich, Deutschland, die EU und Santiago—mit ERA5-Land-Klimareanalyse, Copernicus DEM, DuckDB, H3-Hexagonen und QGIS.",
+        "home.featuredTitle": "Österreich & EU Klima-, Emissions- & Geodatenanalyse",
+        "home.featuredDesc": "Reproduzierbare Python- und QGIS-Workflows für europäische und österreichische Klima-, Energie- und Raumdaten—u. a. EU-ETS-Emissionen, ERA5-Land Hitzetage-Cluster, Bahnelektrifizierung und OpenStreetMap-Infrastruktur.",
         "home.featuredBullet1": "Sommerhitze 2026 in Österreich auf H3-Auflösung 6 aggregiert und höhenkorrigiert",
         "home.featuredBullet2": "20-Jahres-Verlauf der EU-ETS-Emissionen (2005–2025) mit DuckDB und Eurostat GISCO",
-        "home.featuredBullet3": "5-km-Sichtbarkeitsanalyse rund um den Gran Torre Santiago mit Copernicus GLO-30 und Overture Maps",
+        "home.featuredBullet3": "Bahnelektrifizierung und OSM-Recycling-Infrastruktur in Österreich und Wien",
         "home.exploreHeading": "Bereiche im Überblick",
         "home.sec1Title": "Projekte",
         "home.sec1Count": "9 Repositories",
-        "home.sec1Desc": "Fernerkundungs-ML, Wellenenergie-Modellierung (UTFSM-Thesis), CFD in OpenFOAM und automatisiertes Python-ETL.",
+        "home.sec1Desc": "Klima- & Emissionsanalysen, Datenvisualisierung, Urban-Heat-Island-ML, Wellenenergie-Thesis und automatisiertes Python-ETL.",
         "home.sec2Title": "Karten- & Grafikgalerie",
         "home.sec2Count": "18 Karten & Grafiken",
-        "home.sec2Desc": "Hochauflösende Kartenblätter mit Datenquellen, Projektionen und Vollbild-Ansicht.",
+        "home.sec2Desc": "Kuratierte Kartenblätter und statistische Grafiken mit Datenquellen, Sammlungsfiltern und Vollbild-Ansicht.",
         "home.sec3Title": "Technischer Stack",
         "home.sec3Count": "4 Bereiche",
-        "home.sec3Desc": "Geodaten & Fernerkundung, Data Science & BI, Umweltmodellierung sowie reproduzierbare Workflows.",
+        "home.sec3Desc": "Datenanalyse & ML, BI & Data Engineering, ESG-Reporting & Energiesysteme sowie GIS & Umweltmodellierung.",
+
         "projects.title": "Projekte",
-        "projects.subtitle": "Angewandte Geodatenpipelines, Machine-Learning-Benchmarks, physikalische Simulationen und automatisierte ETL-Workflows (2021–2026). Klicken Sie auf eine Grafik zur Vollbildansicht.",
+        "projects.subtitle": "Angewandte Datenanalyse, Visualisierung, Machine-Learning-Benchmarks, physikalische Simulationen und automatisierte ETL-Workflows (2021–2026). Klicken Sie auf eine Grafik zur Vollbildansicht.",
         "filters.all": "Alle",
-        "filters.geospatial": "GIS & Klima",
+        "filters.geospatial": "Klima & GIS",
         "filters.ml": "Machine Learning",
         "filters.dataviz": "Datenvisualisierung",
-        "filters.engineering": "Modellierung & ETL",
+        "filters.engineering": "ETL & Modellierung",
+
         "gallery.title": "Karten- & Datenvisualisierung",
-        "gallery.subtitle": "Eigene Kartografie und Klimareanalyse-Karten erstellt mit Python, QGIS und Copernicus-Daten. Klicken Sie auf ein Kartenblatt zur Vollbildansicht.",
+        "gallery.subtitle": "Eigene Kartografie, Klimareanalyse-Karten und statistische Visualisierungen erstellt mit Python, QGIS, R und Copernicus-Daten. Klicken Sie auf ein Kartenblatt zur Vollbildansicht.",
         "gfilters.featured": "Auswahl",
         "gfilters.map2026": "#30DayMapChallenge 2026",
         "gfilters.map2021": "#30DayMapChallenge 2021",
         "gfilters.chart2026": "#30DayChartChallenge 2026",
         "gfilters.thesis": "Thesis",
+
         "skills.title": "Technischer Stack",
-        "skills.subtitle": "Werkzeuge und Frameworks, die aktiv in meinen Geodaten-, Machine-Learning- und Umweltmodellierungsprojekten eingesetzt werden.",
-        "skills.d1Title": "Geodaten & Fernerkundung",
-        "skills.d1Desc": "Raster- und Vektorverarbeitung, Spektralindizes, Spatial SQL, Sichtbarkeitsanalysen und H3-Aggregation.",
-        "skills.d2Title": "Data Science, ML & Visualisierung",
-        "skills.d2Desc": "Spaltenbasierte Analytik, Regression, Zeitreihenprognosen, Clustering und interaktive BI-Dashboards.",
-        "skills.d3Title": "Umwelt- & Physikalische Modellierung",
-        "skills.d3Desc": "Küstenwellenausbreitung, Strömungsmechanik (CFD), Schadstoffausbreitung und ESG-/CSRD-Analytik.",
-        "skills.d4Title": "Software-Workflows & Reproduzierbarkeit",
-        "skills.d4Desc": "Versionskontrolle, reproduzierbare Umgebungen, automatisches Linting und Testing, Containerisierung und ETL.",
+        "skills.subtitle": "Kern-Stack in Python-Datenanalyse, SQL, Power BI, automatisiertem ETL, ESG-/CSRD-Reporting sowie Geodatenanalyse und Umweltmodellierung.",
+        "skills.d1Title": "Datenanalyse, ML & Programmierung",
+        "skills.d1Desc": "Statistische Analysen, explorative Workflows, Regression, Zeitreihenprognosen, Clustering und Deep Learning.",
+        "skills.d2Title": "BI, Datenbanken & Data Engineering",
+        "skills.d2Desc": "Interaktive Dashboards, automatisierte ETL-Pipelines, relationale Datenbanken, Versionskontrolle und reproduzierbare Umgebungen.",
+        "skills.d3Title": "ESG-Reporting & Energiesysteme",
+        "skills.d3Desc": "Europäische Nachhaltigkeitsberichterstattung, KPI-Entwicklung, doppelte Wesentlichkeit, Umweltökonomie und erneuerbare Energien.",
+        "skills.d4Title": "Geodatenanalyse & Umweltmodellierung",
+        "skills.d4Desc": "Technische Zusatzkompetenz: Raster-/Vektorverarbeitung, Satelliten-Erdbeobachtung, Wellenmodellierung, Ausbreitungsmodelle und CFD.",
+
         "contact.title": "Kontakt",
-        "contact.subtitle": "Offen für Positionen in Environmental Data Science, Geodatenanalyse und ESG Data Analytics in Wien, Österreich oder remote in Europa.",
+        "contact.subtitle": "Offen für Positionen als Environmental Data Analyst, ESG Data Analyst, Data/BI Analyst oder im Energie- und Klimadatenbereich in Wien, der DACH-Region sowie remote in Europa.",
         "contact.emailBtn": "E-Mail senden",
         "contact.linkedinBtn": "LinkedIn",
-        "contact.copyright": "© 2026 Manuel Huerta",
+        "contact.copyright": "© 2026 Manuel Huerta Quian",
         "contact.location": "Wien, Österreich",
+
         "common.viewRepo": "Repository",
         "common.liveDemo": "Live-Demo",
         "common.readThesis": "Thesis (PDF)",
@@ -131,93 +281,113 @@ const TRANSLATIONS = {
     }
 };
 
+// Ordered to match Section 6 of perfil-maestro-linkedin.md (top 4 featured first)
 const PROJECTS = [
     {
         id: "30daymapchallenge",
-        year: "2026",
+        year: "Nov 2026",
         categories: ["geospatial", "dataviz"],
-        badge: { en: "Cartography & GIS", de: "Kartografie & GIS" },
+        badge: { en: "Climate & Spatial Analytics", de: "Klima- & Geodatenanalyse" },
         image: "assets/img/showcase/map_d04_austria_heat.jpg",
         imageFit: "object-contain bg-white p-2",
-        title: { en: "#30DayMapChallenge 2026", de: "#30DayMapChallenge 2026" },
+        title: { en: "Austria & EU Climate, Emissions & Spatial Analytics", de: "Österreich & EU Klima-, Emissions- & Geodatenanalyse" },
         desc: {
-            en: "Thematic cartography and geospatial pipelines across Austria, Germany, the EU, and Chile.",
-            de: "Thematische Kartografie und Geodatenpipelines für Österreich, Deutschland, die EU und Chile."
+            en: "Reproducible Python and QGIS workflows (#30DayMapChallenge) analyzing EU ETS emissions, Austrian summer heatwave clusters, rail networks, and OSM infrastructure.",
+            de: "Reproduzierbare Python- und QGIS-Workflows (#30DayMapChallenge) zu EU-ETS-Emissionen, Hitzetage-Clustern in Österreich, Bahnnetz und OSM-Infrastruktur."
         },
         highlights: {
-            en: ["ERA5-Land summer heat aggregated to H3 resolution 6", "EU ETS 2005–2025 emissions queried with DuckDB & Eurostat GISCO"],
-            de: ["ERA5-Land Sommerhitze aggregiert auf H3-Auflösung 6", "EU-ETS-Emissionen (2005–2025) mit DuckDB & Eurostat GISCO"]
+            en: ["ERA5-Land summer 2026 heat aggregated to H3 resolution 6", "EU ETS 2005–2025 emissions queried with DuckDB & Eurostat GISCO"],
+            de: ["ERA5-Land Sommerhitze 2026 aggregiert auf H3-Auflösung 6", "EU-ETS-Emissionen (2005–2025) mit DuckDB & Eurostat GISCO"]
         },
-        tags: ["GeoPandas", "Xarray", "H3", "DuckDB", "QGIS"],
+        tags: ["Python", "GeoPandas", "Xarray", "DuckDB", "H3", "QGIS"],
         repo: "https://github.com/maniconaji/30daymapchallenge",
         secondaryLink: { href: "gallery.html", labelKey: "common.viewGallery", internal: true }
     },
     {
+        id: "30daychartchallenge",
+        year: "Apr 2026",
+        categories: ["dataviz"],
+        badge: { en: "Data Visualization & EDA", de: "Datenvisualisierung & EDA" },
+        image: "assets/img/showcase/chart_d03_mosaic.png",
+        imageFit: "object-contain bg-white p-2",
+        title: { en: "Environmental Data Visualization & Exploratory Analysis", de: "Umweltdaten-Visualisierung & Explorative Analyse" },
+        desc: {
+            en: "Exploratory data analysis, data-cleaning workflows, and statistical visualizations (#30DayChartChallenge) on 25 years of Austrian GBIF biodiversity records (2000–2025).",
+            de: "Explorative Datenanalyse, Datenbereinigung und statistische Visualisierungen (#30DayChartChallenge) zu 25 Jahren österreichischer GBIF-Biodiversitätsdaten (2000–2025)."
+        },
+        highlights: {
+            en: ["Fast Polars cleaning and aggregation workflow in Jupyter", "Small-multiples mosaic, pictogram, and part-to-whole figures"],
+            de: ["Schnelle Polars-Datenbereinigung und Aggregation in Jupyter", "Small-Multiples-Mosaik-, Piktogramm- und Anteilsgrafiken"]
+        },
+        tags: ["Python", "Polars", "Matplotlib", "Squarify", "GBIF"],
+        repo: "https://github.com/maniconaji/30DayChartChallenge"
+    },
+    {
         id: "ey-smart-cities",
-        year: "2025",
+        year: "Feb – Mar 2025",
         categories: ["ml", "geospatial"],
-        badge: { en: "Remote Sensing & ML", de: "Fernerkundung & ML" },
+        badge: { en: "Geospatial ML", de: "Geospatial ML" },
         customHeader: {
             metric: "R² = 0.74",
-            submetric: { en: "ExtraTrees · 8 regressors benchmarked · NYC UHI", de: "ExtraTrees · 8 Regressoren verglichen · NYC UHI" },
+            submetric: { en: "ExtraTrees · 8 regressors benchmarked · 11,229 points", de: "ExtraTrees · 8 Regressoren verglichen · 11.229 Punkte" },
             chips: ["Sentinel-2", "Landsat LST", "NDVI / NDBI / NDWI"]
         },
-        title: { en: "Urban Heat Island Prediction (EY)", de: "Urban Heat Island Prognose (EY)" },
+        title: { en: "Urban Heat Island (UHI) Index Prediction – EY Challenge", de: "Urban Heat Island (UHI) Prognose – EY Challenge" },
         desc: {
-            en: "2025 EY Open Science AI & Data Challenge predicting near-surface UHI Index across the Bronx and Manhattan.",
-            de: "EY Open Science AI & Data Challenge 2025 zur Vorhersage des Urban Heat Island Index in Bronx und Manhattan."
+            en: "Machine learning and geospatial pipeline for the 2025 EY Open Science AI & Data Challenge predicting near-surface UHI Index across the Bronx and Manhattan.",
+            de: "Machine-Learning- und Geodatenpipeline für die EY Open Science AI & Data Challenge 2025 zur Vorhersage des UHI-Index in Bronx und Manhattan."
         },
         highlights: {
             en: ["11,229 traverse points fused with Sentinel-2, Landsat LST & NY Mesonet", "Benchmarked 8 models without using raw coordinates as predictive features"],
             de: ["11.229 Messpunkte fusioniert mit Sentinel-2, Landsat LST & NY Mesonet", "Benchmark von 8 Modellen ohne Rohkoordinaten als Features"]
         },
-        tags: ["Sentinel-2", "rioxarray", "ExtraTrees", "XGBoost"],
+        tags: ["Python", "Sentinel-2", "rioxarray", "ExtraTrees", "XGBoost"],
         repo: "https://github.com/maniconaji/EY_SmarCities"
     },
     {
         id: "thesis-utfsm",
-        year: "2026",
+        year: "2019 – 2020",
         categories: ["geospatial", "engineering"],
-        badge: { en: "Wave Modeling · 100/100", de: "Wellenmodellierung · 100/100" },
+        badge: { en: "Thesis · 100/100", de: "Thesis · 100/100" },
         image: "assets/img/P_ALL_median.png",
         imageFit: "object-contain bg-white p-2",
-        title: { en: "Coastal Wave Energy Potential (UTFSM)", de: "Küsten-Wellenenergiepotenzial (UTFSM)" },
+        title: { en: "Coastal Wave Energy Potential Modeling (UTFSM Thesis)", de: "Küsten-Wellenenergiepotenzial-Modellierung (UTFSM-Thesis)" },
         desc: {
-            en: "SWAN third-generation wave modeling and GEBCO bathymetry spatial analysis along central Chile.",
-            de: "SWAN-Wellenmodellierung und GEBCO-Bathymetrie-Raumanalyse entlang der Küste Zentralchiles."
+            en: "SWAN and WAVEWATCH III / NOAA 10-year GRIB2 and GEBCO processing in Python (pygrib), statistical validation, and spatial spectral analysis along central Chile.",
+            de: "Verarbeitung 10-jähriger NOAA/GEBCO-Datensätze (GRIB2) in Python (pygrib), numerische SWAN-Wellenmodellierung und statistische Validierung für Zentralchile."
         },
         highlights: {
-            en: ["10-year GRIB2 and SWAN outputs migrated to chunked Zarr stores", "Validated against NOAA & TRIAXYS buoys (100/100 distinction)"],
-            de: ["10-Jahres-GRIB2- und SWAN-Daten als Zarr-Pipeline aufbereitet", "Validiert gegen NOAA- & TRIAXYS-Bojen (Note 100/100)"]
+            en: ["10-year GRIB2 and SWAN outputs processed in Python & Zarr stores", "Validated against NOAA & TRIAXYS buoys (Grade 100/100, Highest Distinction)"],
+            de: ["10-Jahres-GRIB2- und SWAN-Daten in Python & Zarr verarbeitet", "Validiert gegen NOAA- & TRIAXYS-Bojen (Note 100/100, mit Auszeichnung)"]
         },
-        tags: ["SWAN", "Xarray", "Zarr", "Cartopy", "GEBCO"],
+        tags: ["SWAN", "Python", "PyGRIB", "Xarray", "Zarr", "Cartopy"],
         repo: "https://github.com/maniconaji/thesis_utfsm",
         secondaryLink: { href: "https://github.com/maniconaji/thesis_utfsm/blob/main/docs/m18727299-8.pdf", labelKey: "common.readThesis", internal: false }
     },
     {
-        id: "30daychartchallenge",
-        year: "2026",
-        categories: ["dataviz"],
-        badge: { en: "Data Visualization", de: "Datenvisualisierung" },
-        image: "assets/img/showcase/chart_d03_mosaic.png",
-        imageFit: "object-contain bg-white p-2",
-        title: { en: "#30DayChartChallenge 2026", de: "#30DayChartChallenge 2026" },
+        id: "captureimages",
+        year: "2022",
+        categories: ["engineering"],
+        badge: { en: "Automated ETL", de: "Automatisiertes ETL" },
+        image: "https://www.mdpi.com/sensors/sensors-22-09790/article_deploy/html/images/sensors-22-09790-g001.png",
+        imageFit: "object-contain bg-white p-3",
+        title: { en: "Multispectral Camera ETL Pipeline (CCTVAL)", de: "Multispektrale Kamera-ETL-Pipeline (CCTVAL)" },
         desc: {
-            en: "Environmental storytelling on 25 years of Austrian GBIF biodiversity occurrence records (2000–2025).",
-            de: "Umweltdaten-Storytelling zu 25 Jahren österreichischer GBIF-Biodiversitätsdaten (2000–2025)."
+            en: "Automated Python and FFmpeg capture utility for laboratory copper/iron optical measurement systems.",
+            de: "Automatisiertes Python- und FFmpeg-Tool für bildbasierte optische Labor-Messsysteme."
         },
         highlights: {
-            en: ["Fast Polars cleaning and aggregation workflow", "Small-multiples mosaic, pictogram, and part-to-whole figures"],
-            de: ["Schnelle Polars-Datenbereinigung und Aggregation", "Small-Multiples-Mosaik-, Piktogramm- und Anteilsgrafiken"]
+            en: ["70% reduction in manual processing and capture time", "Tripled structured image dataset volume capacity (+200%)"],
+            de: ["70 % Zeitersparnis bei der Datenerfassung im Labor", "Verdreifachung des strukturierten Bilddatenvolumens (+200 %)"]
         },
-        tags: ["Polars", "Matplotlib", "Squarify", "GBIF"],
-        repo: "https://github.com/maniconaji/30DayChartChallenge"
+        tags: ["Python", "FFmpeg", "ETL", "Automation"],
+        repo: "https://github.com/maniconaji/captureimages"
     },
     {
         id: "ainwater",
         year: "2022",
         categories: ["ml", "engineering"],
-        badge: { en: "Water AI & Dashboard", de: "Wasser-KI & Dashboard" },
+        badge: { en: "Water Analytics & BI", de: "Wasseranalytik & BI" },
         image: "assets/img/showcase/ainwater_blower_cycle.png",
         imageFit: "object-contain bg-white p-3",
         title: { en: "Wastewater Plant Analytics (AInwater)", de: "Kläranlagen-Analytik (AInwater)" },
@@ -229,7 +399,7 @@ const PROJECTS = [
             en: ["PCA + K-Means (k=8) and Agglomerative Clustering across 36 cycles", "Deployed interactive Streamlit analytics dashboard"],
             de: ["PCA + K-Means (k=8) und hierarchisches Clustering über 36 Zyklen", "Interaktives Streamlit-Dashboard live bereitgestellt"]
         },
-        tags: ["Scikit-learn", "PCA", "Plotly", "Streamlit"],
+        tags: ["Python", "Scikit-learn", "PCA", "Plotly", "Streamlit"],
         repo: "https://github.com/maniconaji/desafio_AInwater",
         secondaryLink: { href: "https://share.streamlit.io/maniconaji/desafio_ainwater/main/app.py", labelKey: "common.liveDemo", internal: false }
     },
@@ -254,25 +424,6 @@ const PROJECTS = [
         },
         tags: ["OpenFOAM", "ParaView", "Python", "CCDS"],
         repo: "https://github.com/maniconaji/cfd-analysis-py"
-    },
-    {
-        id: "captureimages",
-        year: "2022",
-        categories: ["engineering"],
-        badge: { en: "Industrial ETL", de: "Industrielles ETL" },
-        image: "https://www.mdpi.com/sensors/sensors-22-09790/article_deploy/html/images/sensors-22-09790-g001.png",
-        imageFit: "object-contain bg-white p-3",
-        title: { en: "Multispectral Camera ETL Pipeline", de: "Multispektrale Kamera-ETL-Pipeline" },
-        desc: {
-            en: "Automated Python and FFmpeg capture utility for laboratory copper/iron optical analyzers.",
-            de: "Automatisiertes Python- und FFmpeg-Tool für optische Labor-Kupfer-/Eisenanalysatoren."
-        },
-        highlights: {
-            en: ["70% reduction in manual laboratory capture time", "+200% increase in structured image dataset volume"],
-            de: ["70 % Zeitersparnis bei der Datenerfassung im Labor", "+200 % Zuwachs an strukturiertem Bilddatenvolumen"]
-        },
-        tags: ["Python", "FFmpeg", "CLI", "Automation"],
-        repo: "https://github.com/maniconaji/captureimages"
     },
     {
         id: "spike-precios",
@@ -584,6 +735,7 @@ function getCurrentPage() {
 function renderSharedChrome() {
     const page = getCurrentPage();
     const isHome = page === "home";
+    const expHref = isHome ? "#experience" : "index.html#experience";
     const contactHref = isHome ? "#contact" : "index.html#contact";
 
     const navHost = document.getElementById("site-nav");
@@ -597,8 +749,9 @@ function renderSharedChrome() {
                             <span class="font-serif-display font-semibold text-lg text-main">Manuel Huerta</span>
                         </a>
 
-                        <div class="hidden md:flex items-center gap-6 text-sm text-muted">
+                        <div class="hidden md:flex items-center gap-5 text-sm text-muted">
                             <a href="index.html" data-i18n="nav.home" class="${page === "home" ? "nav-link-active" : "hover:text-main"} transition-colors">Home</a>
+                            <a href="${expHref}" data-i18n="nav.experience" class="hover:text-main transition-colors">Experience</a>
                             <a href="projects.html" data-i18n="nav.projects" class="${page === "projects" ? "nav-link-active" : "hover:text-main"} transition-colors">Projects</a>
                             <a href="gallery.html" data-i18n="nav.gallery" class="${page === "gallery" ? "nav-link-active" : "hover:text-main"} transition-colors">Map Gallery</a>
                             <a href="stack.html" data-i18n="nav.skills" class="${page === "stack" ? "nav-link-active" : "hover:text-main"} transition-colors">Tech Stack</a>
@@ -636,6 +789,7 @@ function renderSharedChrome() {
 
                 <div id="mobile-menu" class="hidden md:hidden surface-card border-b border-soft px-5 pt-2 pb-4 space-y-1.5">
                     <a href="index.html" data-i18n="nav.home" class="mobile-nav-link block py-2 text-sm font-medium text-main">Home</a>
+                    <a href="${expHref}" data-i18n="nav.experience" class="mobile-nav-link block py-2 text-sm font-medium text-main">Experience</a>
                     <a href="projects.html" data-i18n="nav.projects" class="mobile-nav-link block py-2 text-sm font-medium text-main">Projects</a>
                     <a href="gallery.html" data-i18n="nav.gallery" class="mobile-nav-link block py-2 text-sm font-medium text-main">Map Gallery</a>
                     <a href="stack.html" data-i18n="nav.skills" class="mobile-nav-link block py-2 text-sm font-medium text-main">Tech Stack</a>
@@ -654,7 +808,7 @@ function renderSharedChrome() {
                         <div class="md:col-span-7">
                             <h2 data-i18n="contact.title" class="text-2xl sm:text-3xl font-semibold text-main mb-3">Get in touch</h2>
                             <p data-i18n="contact.subtitle" class="text-muted text-sm sm:text-base leading-relaxed max-w-xl">
-                                Open to Environmental Data Science, Geospatial Analytics, and ESG Data roles in Vienna, Austria, or remote across Europe.
+                                Open to Environmental Data Analyst, ESG Data Analyst, BI/Data Analytics, and Energy/Climate Data roles in Vienna, the DACH region, or remote across Europe.
                             </p>
                         </div>
                         <div class="md:col-span-5 flex flex-wrap md:justify-end gap-3 items-center">
@@ -671,7 +825,7 @@ function renderSharedChrome() {
 
                     <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-muted">
                         <div class="flex flex-wrap items-center gap-5">
-                            <span data-i18n="contact.copyright">© 2026 Manuel Huerta</span>
+                            <span data-i18n="contact.copyright">© 2026 Manuel Huerta Quian</span>
                             <span data-i18n="contact.location">Vienna, Austria</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-5">
@@ -768,7 +922,7 @@ function renderFilters() {
 
 function renderProjectCard(p, isFeatured) {
     const mediaHtml = p.image
-        ? `<button type="button" data-project-img="${p.id}" class="media-zoom w-full ${isFeatured ? "h-full min-h-[260px]" : "aspect-[16/10]"} bg-[#0D293B] overflow-hidden relative block text-left focus:outline-none">
+        ? `<button type="button" data-project-img="${p.id}" class="media-zoom w-full ${isFeatured ? "h-full min-h-[260px]" : "aspect-[16/10]"} bg-white overflow-hidden relative block text-left focus:outline-none border-b ${isFeatured ? "md:border-b-0 md:border-r" : ""} border-soft">
                 <img src="${p.image}" alt="${p.title[currentLang]}" loading="lazy" class="w-full h-full ${p.imageFit}">
                 <span class="absolute bottom-3 right-3 text-[11px] font-medium bg-[#154360]/90 text-white px-2.5 py-1 rounded-md opacity-90 hover:opacity-100">${t("common.inspect")}</span>
            </button>`
@@ -1013,7 +1167,6 @@ function initSite() {
         });
     }
 
-    // Home featured map click opens Lightbox
     const homeFeaturedImg = document.getElementById("home-featured-img");
     if (homeFeaturedImg) {
         homeFeaturedImg.addEventListener("click", () => {
