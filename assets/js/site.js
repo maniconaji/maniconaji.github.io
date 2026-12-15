@@ -25,6 +25,7 @@ const TRANSLATIONS = {
         "about.p4Text": "Processed 10 years of NOAA/GEBCO oceanographic datasets (GRIB2) in Python to model coastal wave energy potential (SWAN; thesis grade 100/100), modeled air quality dispersion (WRF, CALPUFF), and build open-source spatial analyses of Austria and the EU.",
         "about.meta": "Languages: Spanish (native), English (C1, EF SET), German (ÖSD B2 certified; C1 intensive course completed), Portuguese (limited working proficiency) · Full work authorization in Austria.",
 
+        "expPage.title": "Experience & education",
         "exp.heading": "Experience",
         "exp.e1Period": "Feb 2025 – Present",
         "exp.e1Title": "Environmental Data Analyst – Independent Projects & ESG Analytics",
@@ -87,6 +88,9 @@ const TRANSLATIONS = {
         "home.featuredBullet2": "20-year EU ETS emissions trajectory (2005–2025) queried with DuckDB and mapped over Eurostat GISCO",
         "home.featuredBullet3": "National rail electrification and OSM recycling infrastructure across Austria and Vienna",
         "home.exploreHeading": "Browse by section",
+        "home.sec0Title": "Experience & education",
+        "home.sec0Count": "Vienna & Chile",
+        "home.sec0Desc": "CCTVAL automated ETL & digitalization, ESG analytics, UTFSM teaching, M.Sc. Hochschule Burgenland, and ERASMUS+ Coimbra.",
         "home.sec1Title": "Projects",
         "home.sec1Count": "9 repositories",
         "home.sec1Desc": "Climate & emissions analytics, data visualization, Urban Heat Island ML, coastal wave energy thesis, and automated Python ETL.",
@@ -165,6 +169,7 @@ const TRANSLATIONS = {
         "about.p4Text": "Verarbeitung 10-jähriger NOAA/GEBCO-Datensätze (GRIB2) in Python für numerische Wellenenergiemodelle (SWAN; Abschlussarbeit 100/100), Luftqualitätsmodellierung (WRF, CALPUFF) sowie Open-Source-Analysen für Österreich und die EU.",
         "about.meta": "Sprachen: Spanisch (Muttersprache), Deutsch (ÖSD B2 zertifiziert; C1-Intensivkurs absolviert), Englisch (C1, EF SET), Portugiesisch (Grundkenntnisse) · Freier Zugang zum österreichischen Arbeitsmarkt.",
 
+        "expPage.title": "Berufserfahrung & Ausbildung",
         "exp.heading": "Berufserfahrung",
         "exp.e1Period": "Feb 2025 – heute",
         "exp.e1Title": "Environmental Data Analyst – Open-Source-Projekte & ESG-Datenanalyse",
@@ -227,6 +232,9 @@ const TRANSLATIONS = {
         "home.featuredBullet2": "20-Jahres-Verlauf der EU-ETS-Emissionen (2005–2025) mit DuckDB und Eurostat GISCO",
         "home.featuredBullet3": "Bahnelektrifizierung und OSM-Recycling-Infrastruktur in Österreich und Wien",
         "home.exploreHeading": "Bereiche im Überblick",
+        "home.sec0Title": "Berufserfahrung & Ausbildung",
+        "home.sec0Count": "Wien & Chile",
+        "home.sec0Desc": "CCTVAL ETL & Digitalisierung, ESG-Datenanalyse, UTFSM-Lehre, M.Sc. Hochschule Burgenland und ERASMUS+ Coimbra.",
         "home.sec1Title": "Projekte",
         "home.sec1Count": "9 Repositories",
         "home.sec1Desc": "Klima- & Emissionsanalysen, Datenvisualisierung, Urban-Heat-Island-ML, Wellenenergie-Thesis und automatisiertes Python-ETL.",
@@ -735,7 +743,6 @@ function getCurrentPage() {
 function renderSharedChrome() {
     const page = getCurrentPage();
     const isHome = page === "home";
-    const expHref = isHome ? "#experience" : "index.html#experience";
     const contactHref = isHome ? "#contact" : "index.html#contact";
 
     const navHost = document.getElementById("site-nav");
@@ -751,7 +758,7 @@ function renderSharedChrome() {
 
                         <div class="hidden md:flex items-center gap-5 text-sm text-muted">
                             <a href="index.html" data-i18n="nav.home" class="${page === "home" ? "nav-link-active" : "hover:text-main"} transition-colors">Home</a>
-                            <a href="${expHref}" data-i18n="nav.experience" class="hover:text-main transition-colors">Experience</a>
+                            <a href="experience.html" data-i18n="nav.experience" class="${page === "experience" ? "nav-link-active" : "hover:text-main"} transition-colors">Experience</a>
                             <a href="projects.html" data-i18n="nav.projects" class="${page === "projects" ? "nav-link-active" : "hover:text-main"} transition-colors">Projects</a>
                             <a href="gallery.html" data-i18n="nav.gallery" class="${page === "gallery" ? "nav-link-active" : "hover:text-main"} transition-colors">Map Gallery</a>
                             <a href="stack.html" data-i18n="nav.skills" class="${page === "stack" ? "nav-link-active" : "hover:text-main"} transition-colors">Tech Stack</a>
@@ -789,7 +796,7 @@ function renderSharedChrome() {
 
                 <div id="mobile-menu" class="hidden md:hidden surface-card border-b border-soft px-5 pt-2 pb-4 space-y-1.5">
                     <a href="index.html" data-i18n="nav.home" class="mobile-nav-link block py-2 text-sm font-medium text-main">Home</a>
-                    <a href="${expHref}" data-i18n="nav.experience" class="mobile-nav-link block py-2 text-sm font-medium text-main">Experience</a>
+                    <a href="experience.html" data-i18n="nav.experience" class="mobile-nav-link block py-2 text-sm font-medium text-main">Experience</a>
                     <a href="projects.html" data-i18n="nav.projects" class="mobile-nav-link block py-2 text-sm font-medium text-main">Projects</a>
                     <a href="gallery.html" data-i18n="nav.gallery" class="mobile-nav-link block py-2 text-sm font-medium text-main">Map Gallery</a>
                     <a href="stack.html" data-i18n="nav.skills" class="mobile-nav-link block py-2 text-sm font-medium text-main">Tech Stack</a>
