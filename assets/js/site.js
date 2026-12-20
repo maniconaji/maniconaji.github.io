@@ -321,7 +321,7 @@ const PROJECTS = [
         tags: ["Python", "PostgreSQL", "dbt", "Power BI", "DAX", "CSRD / ESRS E1"],
         repo: "https://github.com/maniconaji/esrs-energy-monitor",
         secondaryLink: {
-            href: "https://github.com/maniconaji/esrs-energy-monitor/blob/main/powerbi/esrs_energy_monitor.pdf",
+            href: "https://github.com/maniconaji/esrs-energy-monitor/blob/master/powerbi/esrs_energy_monitor.pdf",
             labelKey: "common.viewReport",
             internal: false
         }
