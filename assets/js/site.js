@@ -81,19 +81,19 @@ const TRANSLATIONS = {
         "edu.ed3Desc": "Environmental Impact Assessment (EIA) under EU law, environmental indicators, statistical data analysis, and global climate risk assessment.",
 
         "home.featuredHeading": "Selected work",
-        "home.allProjects": "All 9 projects",
-        "home.featuredTitle": "Austria & EU Climate, Emissions & Spatial Analytics",
-        "home.featuredDesc": "Reproducible Python and QGIS workflows analyzing European and Austrian climate, energy, and spatial datasets—combining EU ETS emissions, ERA5-Land heat clusters, rail electrification, and OpenStreetMap infrastructure.",
-        "home.featuredBullet1": "Summer 2026 heat exposure in Austria aggregated to H3 resolution 6 with elevation adjustment",
-        "home.featuredBullet2": "20-year EU ETS emissions trajectory (2005–2025) queried with DuckDB and mapped over Eurostat GISCO",
-        "home.featuredBullet3": "National rail electrification and OSM recycling infrastructure across Austria and Vienna",
+        "home.allProjects": "All 10 projects",
+        "home.featuredTitle": "Austria &amp; EU Decarbonization &amp; ESRS E1 Monitor",
+        "home.featuredDesc": "End-to-end Python ETL, PostgreSQL, dbt, and Power BI analytics platform tracking Austria's statutory EAG 2030 target, EU ETS Fit-for-55 trajectory, and ESRS E1-6 corporate Scope 2 emissions.",
+        "home.featuredBullet1": "Layered PostgreSQL star schema (raw → staging → marts) with dbt lineage DAG, pytest QA &amp; Fraunhofer Energy-Charts cross-validation",
+        "home.featuredBullet2": "20-year EU ETS industrial emissions (2005–2025) tracking verified compliance gaps against the Fit-for-55 (-62%) 2030 trajectory",
+        "home.featuredBullet3": "3-page Power BI workbook with DAX Scope 2 What-If simulator using official Umweltbundesamt &amp; E-Control factors",
         "home.exploreHeading": "Browse by section",
         "home.sec0Title": "Experience & education",
         "home.sec0Count": "Vienna & Chile",
         "home.sec0Desc": "CCTVAL automated ETL & digitalization, ESG analytics, UTFSM teaching, M.Sc. Hochschule Burgenland, and ERASMUS+ Coimbra.",
         "home.sec1Title": "Projects",
-        "home.sec1Count": "9 repositories",
-        "home.sec1Desc": "Climate & emissions analytics, data visualization, Urban Heat Island ML, coastal wave energy thesis, and automated Python ETL.",
+        "home.sec1Count": "10 repositories",
+        "home.sec1Desc": "ESG & Energy BI (PostgreSQL, dbt, Power BI), climate & emissions analytics, data visualization, Urban Heat Island ML, and automated ETL.",
         "home.sec2Title": "Map & data gallery",
         "home.sec2Count": "18 plates",
         "home.sec2Desc": "Curated cartographic and statistical figures with data sources, filters by collection, and full-resolution lightbox inspection.",
@@ -136,6 +136,7 @@ const TRANSLATIONS = {
         "contact.location": "Vienna, Austria",
 
         "common.viewRepo": "Repository",
+        "common.viewReport": "PDF Report",
         "common.liveDemo": "Live demo",
         "common.readThesis": "Thesis PDF",
         "common.viewGallery": "Open gallery",
@@ -225,19 +226,19 @@ const TRANSLATIONS = {
         "edu.ed3Desc": "Umweltverträglichkeitsprüfung (UVP) nach EU-Recht, Umweltindikatoren, statistische Datenauswertung und Analyse globaler Klimarisiken.",
 
         "home.featuredHeading": "Ausgewählte Arbeit",
-        "home.allProjects": "Alle 9 Projekte",
-        "home.featuredTitle": "Österreich & EU Klima-, Emissions- & Geodatenanalyse",
-        "home.featuredDesc": "Reproduzierbare Python- und QGIS-Workflows für europäische und österreichische Klima-, Energie- und Raumdaten—u. a. EU-ETS-Emissionen, ERA5-Land Hitzetage-Cluster, Bahnelektrifizierung und OpenStreetMap-Infrastruktur.",
-        "home.featuredBullet1": "Sommerhitze 2026 in Österreich auf H3-Auflösung 6 aggregiert und höhenkorrigiert",
-        "home.featuredBullet2": "20-Jahres-Verlauf der EU-ETS-Emissionen (2005–2025) mit DuckDB und Eurostat GISCO",
-        "home.featuredBullet3": "Bahnelektrifizierung und OSM-Recycling-Infrastruktur in Österreich und Wien",
+        "home.allProjects": "Alle 10 Projekte",
+        "home.featuredTitle": "Österreich &amp; EU Dekarbonisierungs- &amp; ESRS-E1-Monitor",
+        "home.featuredDesc": "End-to-End-Datenplattform (Python ETL, PostgreSQL, dbt &amp; Power BI) für das österreichische EAG-2030-Ziel, EU-ETS-Fit-for-55-Emissionen und Scope-2-Szenarien nach ESRS E1-6.",
+        "home.featuredBullet1": "Geschichtetes PostgreSQL-Sternschema (raw → staging → marts) mit dbt-Lineage-DAG, pytest-QA &amp; Fraunhofer-Energy-Charts-Abgleich",
+        "home.featuredBullet2": "20-Jahres-Verlauf der EU-ETS-Industrieemissionen (2005–2025) inkl. Compliance-Gap gegen den Fit-for-55-Pfad (-62 % bis 2030)",
+        "home.featuredBullet3": "3-seitiger Power-BI-Bericht mit interaktivem DAX-Scope-2-Simulator auf Basis offizieller Umweltbundesamt- &amp; E-Control-Faktoren",
         "home.exploreHeading": "Bereiche im Überblick",
         "home.sec0Title": "Berufserfahrung & Ausbildung",
         "home.sec0Count": "Wien & Chile",
         "home.sec0Desc": "CCTVAL ETL & Digitalisierung, ESG-Datenanalyse, UTFSM-Lehre, M.Sc. Hochschule Burgenland und ERASMUS+ Coimbra.",
         "home.sec1Title": "Projekte",
-        "home.sec1Count": "9 Repositories",
-        "home.sec1Desc": "Klima- & Emissionsanalysen, Datenvisualisierung, Urban-Heat-Island-ML, Wellenenergie-Thesis und automatisiertes Python-ETL.",
+        "home.sec1Count": "10 Repositories",
+        "home.sec1Desc": "ESG- & Energie-BI (PostgreSQL, dbt, Power BI), Klima- & Emissionsanalysen, Datenvisualisierung, Urban-Heat-Island-ML und ETL.",
         "home.sec2Title": "Karten- & Grafikgalerie",
         "home.sec2Count": "18 Karten & Grafiken",
         "home.sec2Desc": "Kuratierte Kartenblätter und statistische Grafiken mit Datenquellen, Sammlungsfiltern und Vollbild-Ansicht.",
@@ -280,6 +281,7 @@ const TRANSLATIONS = {
         "contact.location": "Wien, Österreich",
 
         "common.viewRepo": "Repository",
+        "common.viewReport": "PDF-Bericht",
         "common.liveDemo": "Live-Demo",
         "common.readThesis": "Thesis (PDF)",
         "common.viewGallery": "Galerie öffnen",
@@ -291,6 +293,39 @@ const TRANSLATIONS = {
 
 // Ordered to match Section 6 of perfil-maestro-linkedin.md (top 4 featured first)
 const PROJECTS = [
+    {
+        id: "esrs-energy-monitor",
+        year: "Dec 2026",
+        categories: ["engineering", "dataviz"],
+        badge: { en: "ESG & Energy BI", de: "ESG & Energie BI" },
+        image: "assets/img/showcase/esrs_energy_monitor_p1.jpg",
+        imageFit: "object-contain bg-white p-2",
+        title: {
+            en: "Austria & EU Decarbonization & ESRS E1 Monitor",
+            de: "Österreich & EU Dekarbonisierungs- & ESRS-E1-Monitor"
+        },
+        desc: {
+            en: "End-to-end Python ETL, PostgreSQL, dbt, and Power BI analytics platform tracking Austria's statutory EAG 2030 target, EU ETS Fit-for-55 trajectory, and ESRS E1-6 corporate Scope 2 emissions.",
+            de: "End-to-End-Datenplattform (Python ETL, PostgreSQL, dbt & Power BI) für das österreichische EAG-2030-Ziel, EU-ETS-Fit-for-55-Emissionen und Scope-2-Szenarien nach ESRS E1-6."
+        },
+        highlights: {
+            en: [
+                "Layered PostgreSQL star schema (raw → staging → marts) with dbt lineage DAG, pytest QA & Fraunhofer cross-validation",
+                "3-page Power BI workbook with DAX Scope 2 What-If simulator using official Umweltbundesamt & E-Control factors"
+            ],
+            de: [
+                "Geschichtetes PostgreSQL-Sternschema (raw → staging → marts) mit dbt-Lineage-DAG, pytest-QA & Fraunhofer-Abgleich",
+                "3-seitiger Power-BI-Bericht inkl. interaktivem Scope-2-Simulator auf Basis offizieller UBA- & E-Control-Faktoren"
+            ]
+        },
+        tags: ["Python", "PostgreSQL", "dbt", "Power BI", "DAX", "CSRD / ESRS E1"],
+        repo: "https://github.com/maniconaji/esrs-energy-monitor",
+        secondaryLink: {
+            href: "https://github.com/maniconaji/esrs-energy-monitor/blob/main/powerbi/esrs_energy_monitor.pdf",
+            labelKey: "common.viewReport",
+            internal: false
+        }
+    },
     {
         id: "30daymapchallenge",
         year: "Nov 2026",
@@ -1177,7 +1212,15 @@ function initSite() {
     const homeFeaturedImg = document.getElementById("home-featured-img");
     if (homeFeaturedImg) {
         homeFeaturedImg.addEventListener("click", () => {
-            lightboxItems = GALLERY;
+            const p = PROJECTS[0];
+            lightboxItems = [{
+                image: p.image,
+                title: p.title,
+                desc: p.desc,
+                tag: p.badge[currentLang],
+                meta: p.tags.join(" · "),
+                repo: p.repo
+            }];
             openLightbox(0);
         });
     }
